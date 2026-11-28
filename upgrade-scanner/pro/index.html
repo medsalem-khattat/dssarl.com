@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSSarl Upgrade Scanner Pro – scheduled PHP compatibility scans and client reports</title>
+<meta name="description" content="Add-on for the free DSSarl Upgrade Scanner: weekly or monthly PHP compatibility scans with email alerts, and a branded client report in English, French and Arabic. From $39 per year, 7-day free trial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://dssarl.com/upgrade-scanner/pro/">
+<meta property="og:title" content="DSSarl Upgrade Scanner Pro">
+<meta property="og:description" content="Scheduled PHP compatibility scans with email alerts, and a branded client report. Add-on for the free DSSarl Upgrade Scanner.">
+<meta property="og:url" content="https://dssarl.com/upgrade-scanner/pro/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--card:#fff;--ink:#14201d;--muted:#5b6b67;--line:#e3e8e6;--brand:#0f766e;--brand-ink:#fff;--soft:#e6f4f1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1514;--card:#16201e;--ink:#e8efed;--muted:#9fb0ab;--line:#26332f;--brand:#2dd4bf;--brand-ink:#06201c;--soft:#15302b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+html[dir=rtl] body{font-family:"Noto Kufi Arabic",Inter,system-ui,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-size:14px}
+.langs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.hero{padding:48px 0 32px}
+.kicker{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+html[dir=rtl] .kicker{letter-spacing:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:10px 0 6px;max-width:780px}
+.sub{font-size:20px;font-weight:600;color:var(--muted);margin:0 0 16px}
+.lead{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-inline-start:8px}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0}
+section{padding:32px 0}
+h2{font-size:26px;margin:0 0 18px}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.values div{padding:18px;border-inline-start:3px solid var(--brand);background:var(--card);border-radius:10px}
+.values strong{display:block;margin-bottom:4px}
+.values span{color:var(--muted);font-size:15px}
+.steps{margin:0;padding-inline-start:22px;color:var(--muted);max-width:760px}
+.steps li{margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.c,th.c{text-align:center;width:90px}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--brand);font-weight:800}
+.no{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px}
+.plan h3{margin:0 0 4px;font-size:18px}
+.price{font-size:36px;font-weight:800;margin:6px 0 2px}
+.price small{font-size:16px;font-weight:600;color:var(--muted)}
+.plan p{color:var(--muted);margin:0 0 14px}
+.facts{margin:0;padding-inline-start:20px;color:var(--muted)}
+.facts li{margin-bottom:6px}
+.disclaimer{border-inline-start:3px solid var(--brand)}
+.disclaimer p{margin:0 0 12px}
+.disclaimer p:last-child{margin-bottom:0}
+.contact{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:560px){.btn.ghost{margin:10px 0 0}.hero{padding-top:24px}header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/"><b>DS</b><span>Digital Services SARL</span></a>
+  <nav class="langs" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">EN</button>
+    <button data-lang="fr" aria-pressed="false">FR</button>
+    <button data-lang="ar" aria-pressed="false">ع</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="kicker" data-t="kicker">Paid add-on for DSSarl Upgrade Scanner</div>
+  <h1>DSSarl Upgrade Scanner Pro</h1>
+  <p class="sub" data-t="sub">Scheduled scans and client reports</p>
+  <p class="lead" data-t="lead">Pro adds two things to the free DSSarl Upgrade Scanner: scheduled PHP compatibility scans with an email when new problems appear, and a client report with your agency name and logo. Scanning still runs on your own server.</p>
+  <a class="btn" href="https://checkout.freemius.com/product/46485/?trial=free" data-t="cta1">Start 7-day free trial</a><a class="btn ghost" href="#pricing" data-t="ctaPlans">See plans</a>
+  <p class="note" data-t="ctaNote">No card needed for the trial. Needs the free DSSarl Upgrade Scanner 1.2.0 or newer, from <a href="https://wordpress.org/plugins/dssarl-upgrade-scanner/">WordPress.org</a>.</p>
+</div>
+
+<section id="what">
+  <h2 data-t="whatTitle">What Pro adds</h2>
+  <div class="values">
+    <div><strong data-t="w1t">Weekly or monthly scans</strong><span data-t="w1d">Your plugins and theme are scanned on a schedule against the PHP version you choose, or the next version above the one your server runs. Scans run on your own server through WP-Cron.</span></div>
+    <div><strong data-t="w2t">Email when something is new</strong><span data-t="w2d">An email when new errors or warnings appear, or when a scheduled scan could not finish. Sent by your own site to up to 5 addresses; each email has its own unsubscribe link.</span></div>
+    <div><strong data-t="w3t">Branded client report</strong><span data-t="w3d">Your agency name, logo and a note to the client on a print-ready page you save as PDF from the browser, with the changes since the previous scheduled scan and a 12-month history.</span></div>
+    <div><strong data-t="w4t">Branded CSV files</strong><span data-t="w4d">A branded CSV of all findings and a summary CSV with one row per plugin or theme, for your records or your client.</span></div>
+    <div><strong data-t="w5t">English, French or Arabic</strong><span data-t="w5d">Choose the report language separately from the site language. Arabic reports read right to left.</span></div>
+    <div><strong data-t="w6t">Nothing is deleted when the licence ends</strong><span data-t="w6d">Scheduled scans and the client report switch off. The free plugin keeps working, and your Pro settings and scan history are kept. Renew and Pro switches back on with your data.</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2 data-t="howTitle">How it works</h2>
+  <ol class="steps">
+    <li data-t="s1">Install and activate the free DSSarl Upgrade Scanner (1.2.0 or newer) from WordPress.org.</li>
+    <li data-t="s2">Start the trial or buy a licence, then upload the Pro ZIP in Plugins &gt; Add New Plugin &gt; Upload Plugin and activate it.</li>
+    <li data-t="s3">Go to Tools &gt; DSSarl Upgrade Scanner &gt; Scheduled scans: choose weekly or monthly, the PHP target and the email recipients.</li>
+    <li data-t="s4">On the Client report tab, add your agency name and logo, then open the report and print it or save it as PDF.</li>
+  </ol>
+  <p class="note" data-t="cronNote">Scheduled scans use WP-Cron, which runs when the site has visitors. On sites with little traffic, set up a real cron job; the Scheduled scans tab shows how.</p>
+</section>
+
+<section id="compare">
+  <h2 data-t="cmpTitle">Free and Pro</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th data-t="cmpFeature">Feature</th><th class="c" data-t="cmpFree">Free</th><th class="c">Pro</th></tr></thead>
+    <tbody>
+      <tr><td data-t="f1">Manual scan of plugins and themes against PHP 7.0 to 8.6</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f2">Results by plugin, rule and file; ignore rules and files</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f3">Plain CSV export</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p1">Scheduled scans, weekly or monthly</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p2">Email alerts when new problems appear</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p3">Client report with your branding (print / PDF)</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p4">Branded CSV and summary CSV</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p5">Report in English, French or Arabic</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" data-t="freeNote">The free plugin is on <a href="https://wordpress.org/plugins/dssarl-upgrade-scanner/">WordPress.org</a>. It works on its own and sends nothing anywhere.</p>
+</section>
+
+<section id="pricing">
+  <h2 data-t="priceTitle">Pro pricing</h2>
+  <div class="plans">
+    <div class="card plan"><h3 data-t="plan1">1 site</h3><div class="price">$39 <small data-t="yr">/ year</small></div><p data-t="plan1d">For your own site.</p><a class="btn" href="https://checkout.freemius.com/product/46485/plan/81927/licenses/1/" data-t="buy">Buy</a></div>
+    <div class="card plan"><h3 data-t="plan5">5 sites</h3><div class="price">$59 <small data-t="yr">/ year</small></div><p data-t="plan5d">For a few sites or clients.</p><a class="btn" href="https://checkout.freemius.com/product/46485/plan/81927/licenses/5/" data-t="buy">Buy</a></div>
+    <div class="card plan"><h3 data-t="plan25">25 sites</h3><div class="price">$99 <small data-t="yr">/ year</small></div><p data-t="plan25d">For agencies with many client sites.</p><a class="btn" href="https://checkout.freemius.com/product/46485/plan/81927/licenses/25/" data-t="buy">Buy</a></div>
+  </div>
+  <ul class="facts">
+    <li data-t="k1">7-day free trial, no card needed.</li>
+    <li data-t="k2">Yearly licence that renews automatically. Cancel any time in your Freemius account; Pro keeps working until the end of the period you paid for. No lifetime plan.</li>
+    <li data-t="k3">Updates and email support in English, French or Arabic while the licence is active.</li>
+    <li data-t="k4">30-day refund if Pro does not work on your site because of a bug or incompatibility we cannot fix.</li>
+    <li data-t="k5">Prices in US dollars. Sold by Freemius, Inc., our reseller, which handles payment, invoices and any sales tax or VAT.</li>
+  </ul>
+  <p style="margin-top:20px"><a class="btn" href="https://checkout.freemius.com/product/46485/?trial=free" data-t="cta1">Start 7-day free trial</a></p>
+  <p class="note" data-t="agency">Installing Pro on a client's site? Every administrator of that site can see the licence owner's name, email, licence key, billing details and invoices on the account page, and can cancel the subscription there. Turn on white-label mode for that licence to prevent this.</p>
+  <p class="note" data-t="legalPro"><a href="/upgrade-scanner/pro/terms/">Pro licence terms</a> · <a href="/privacy/#upgrade-scanner-pro">Pro privacy notice</a> · <a href="/refund-policy/">Refund policy</a> · <a href="/terms/">Terms of sale</a></p>
+</section>
+
+<section id="read">
+  <h2 data-t="readTitle">Please read</h2>
+  <div class="card disclaimer">
+    <p data-t="disc">These results come from automated static analysis and are guidance only. They may include false alarms and may miss problems. A clean result does not guarantee your site will work on this PHP version. Back up and test on a staging site before changing PHP.</p>
+    <p data-t="cronDisc">Scheduled scans depend on your server's WP-Cron and emails on your site's mail setup, so a scan or email may be late or not arrive. Pro never changes your PHP version and never edits your files.</p>
+    <p data-t="privacy">Privacy: scans, reports, branding and email recipients stay in your site's database, and alert emails are sent by your own site. DSSarl Upgrade Scanner Pro contacts Freemius only for licence checks and updates, and to pass on uninstall feedback if you give it. Scan data never leaves your site. <a href="/privacy/#upgrade-scanner-pro">Pro privacy notice</a></p>
+    <p class="note" data-t="credit">Powered by the open-source PHP_CodeSniffer and PHPCompatibility projects. DSSarl Upgrade Scanner is an independent plugin by Digital Services SARL and is not affiliated with or endorsed by those projects.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="card contact">
+    <div>
+      <h2 data-t="contactTitle" style="margin-bottom:6px">Questions before you buy?</h2>
+      <p style="margin:0;color:var(--muted)" data-t="by">DSSarl Upgrade Scanner Pro is made by Digital Services SARL, Nouakchott, Mauritania. Support by email in English, French or Arabic.</p>
+    </div>
+    <a class="btn" href="mailto:contact@dssarl.com">contact@dssarl.com</a>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y">2026</span> Digital Services SARL · <a href="/" data-t="home">All our plugins</a> · <a href="/upgrade-scanner/" data-t="freeLink">DSSarl Upgrade Scanner (free)</a> · <span data-t="legal"><a href="/terms/">Terms</a> · <a href="/refund-policy/">Refund policy</a> · <a href="/privacy/">Privacy</a></span> · <span data-t="tm">WordPress and PHP are trademarks of their respective owners.</span></footer>
+</div>
+
+<script>
+const T={
+ fr:{kicker:"Module payant pour DSSarl Upgrade Scanner",sub:"Analyses programmées et rapports clients",lead:"Pro ajoute deux choses à l'extension gratuite DSSarl Upgrade Scanner : des analyses de compatibilité PHP programmées, avec un e-mail quand de nouveaux problèmes apparaissent, et un rapport client avec le nom et le logo de votre agence. L'analyse s'exécute toujours sur votre propre serveur.",cta1:"Essai gratuit de 7 jours",ctaPlans:"Voir les offres",ctaNote:"Aucune carte bancaire n'est demandée pour l'essai. Nécessite l'extension gratuite DSSarl Upgrade Scanner 1.2.0 ou plus récente, sur <a href=\"https://wordpress.org/plugins/dssarl-upgrade-scanner/\">WordPress.org</a>.",whatTitle:"Ce qu'ajoute Pro",w1t:"Analyses hebdomadaires ou mensuelles",w1d:"Vos extensions et votre thème sont analysés selon un calendrier, par rapport à la version de PHP que vous choisissez ou à la version qui suit celle de votre serveur. Les analyses s'exécutent sur votre propre serveur via WP-Cron.",w2t:"Un e-mail quand il y a du nouveau",w2d:"Un e-mail quand de nouvelles erreurs ou de nouveaux avertissements apparaissent, ou quand une analyse programmée n'a pas pu se terminer. Envoyé par votre propre site, à 5 adresses au maximum ; chaque e-mail contient son propre lien de désinscription.",w3t:"Rapport client à vos couleurs",w3d:"Le nom et le logo de votre agence et une note pour le client, sur une page prête à imprimer que vous enregistrez en PDF depuis le navigateur, avec les changements depuis l'analyse programmée précédente et un historique sur 12 mois.",w4t:"Fichiers CSV à vos couleurs",w4d:"Un CSV à vos couleurs avec tous les résultats et un CSV récapitulatif avec une ligne par extension ou thème, pour vos archives ou votre client.",w5t:"Français, anglais ou arabe",w5d:"Choisissez la langue du rapport indépendamment de celle du site. Les rapports en arabe se lisent de droite à gauche.",w6t:"Rien n'est supprimé à la fin de la licence",w6d:"Les analyses programmées et le rapport client sont désactivés. L'extension gratuite continue de fonctionner, et vos réglages Pro ainsi que l'historique des analyses sont conservés. Renouvelez, et Pro se réactive avec vos données.",howTitle:"Comment ça marche",s1:"Installez et activez l'extension gratuite DSSarl Upgrade Scanner (1.2.0 ou plus récente) depuis WordPress.org.",s2:"Commencez l'essai ou achetez une licence, puis téléversez le ZIP de Pro dans Extensions &gt; Ajouter une extension &gt; Téléverser une extension et activez-le.",s3:"Allez dans Outils &gt; DSSarl Upgrade Scanner &gt; Analyses programmées : choisissez hebdomadaire ou mensuel, la version de PHP cible et les destinataires des e-mails.",s4:"Dans l'onglet Rapport client, ajoutez le nom et le logo de votre agence, puis ouvrez le rapport et imprimez-le ou enregistrez-le en PDF.",cronNote:"Les analyses programmées utilisent WP-Cron, qui s'exécute quand le site reçoit des visites. Sur un site peu visité, configurez une vraie tâche cron ; l'onglet Analyses programmées explique comment.",cmpTitle:"Gratuit et Pro",cmpFeature:"Fonction",cmpFree:"Gratuit",f1:"Analyse manuelle des extensions et thèmes par rapport à PHP 7.0 à 8.6",f2:"Résultats par extension, règle et fichier ; règles et fichiers ignorés",f3:"Export CSV simple",p1:"Analyses programmées, hebdomadaires ou mensuelles",p2:"Alertes par e-mail quand de nouveaux problèmes apparaissent",p3:"Rapport client à vos couleurs (impression / PDF)",p4:"CSV à vos couleurs et CSV récapitulatif",p5:"Rapport en français, anglais ou arabe",freeNote:"L'extension gratuite est sur <a href=\"https://wordpress.org/plugins/dssarl-upgrade-scanner/\">WordPress.org</a>. Elle fonctionne seule et n'envoie rien nulle part.",priceTitle:"Tarifs de Pro",plan1:"1 site",plan5:"5 sites",plan25:"25 sites",yr:"/ an",plan1d:"Pour votre propre site.",plan5d:"Pour quelques sites ou clients.",plan25d:"Pour les agences qui gèrent de nombreux sites clients.",buy:"Acheter",k1:"Essai gratuit de 7 jours, sans carte bancaire.",k2:"Licence annuelle renouvelée automatiquement. Résiliez à tout moment depuis votre compte Freemius ; Pro fonctionne jusqu'à la fin de la période payée. Pas d'offre à vie.",k3:"Mises à jour et assistance par e-mail en français, anglais ou arabe tant que la licence est active.",k4:"Remboursement sous 30 jours si Pro ne fonctionne pas sur votre site à cause d'un bug ou d'une incompatibilité que nous ne pouvons pas corriger.",k5:"Prix en dollars américains. Vendu par Freemius, Inc., notre revendeur, qui gère le paiement, les factures et la TVA ou les taxes éventuelles.",agency:"Vous installez Pro sur le site d'un client ? Tous les administrateurs de ce site peuvent voir le nom, l'adresse e-mail, la clé de licence, les coordonnées de facturation et les factures du titulaire de la licence sur la page du compte, et peuvent y résilier l'abonnement. Pour l'éviter, activez le mode marque blanche (« white-label ») pour cette licence.",legalPro:"<a href=\"/upgrade-scanner/pro/terms/\">Conditions de licence Pro</a> · <a href=\"/privacy/#upgrade-scanner-pro\">Avis de confidentialité Pro</a> · <a href=\"/refund-policy/\">Politique de remboursement</a> · <a href=\"/terms/\">Conditions de vente</a>",readTitle:"À lire",disc:"Ces résultats proviennent d'une analyse statique automatique et sont fournis à titre indicatif. Ils peuvent contenir de fausses alertes et omettre des problèmes. Un résultat sans erreur ne garantit pas que votre site fonctionnera avec cette version de PHP. Sauvegardez et testez sur un site de préproduction avant de changer de version PHP.",cronDisc:"Les analyses programmées dépendent du WP-Cron de votre serveur, et les e-mails de la configuration d'envoi de votre site : une analyse ou un e-mail peut être en retard ou ne pas arriver. Pro ne change jamais votre version de PHP et ne modifie jamais vos fichiers.",privacy:"Confidentialité : les analyses, les rapports, les éléments de marque et les destinataires restent dans la base de données de votre site, et les e-mails d'alerte sont envoyés par votre propre site. DSSarl Upgrade Scanner Pro contacte Freemius uniquement pour vérifier la licence et fournir les mises à jour, et pour transmettre votre avis lors de la désinstallation si vous en donnez un. Les données d'analyse ne quittent jamais votre site. <a href=\"/privacy/#upgrade-scanner-pro\">Avis de confidentialité Pro</a>",credit:"Repose sur les projets open source PHP_CodeSniffer et PHPCompatibility. DSSarl Upgrade Scanner est une extension indépendante de Digital Services SARL ; elle n'est ni affiliée à ces projets ni approuvée par eux.",contactTitle:"Des questions avant d'acheter ?",by:"DSSarl Upgrade Scanner Pro est conçu par Digital Services SARL, Nouakchott, Mauritanie. Assistance par e-mail en français, anglais ou arabe.",home:"Toutes nos extensions",freeLink:"DSSarl Upgrade Scanner (gratuit)",legal:"<a href=\"/terms/\">Conditions de vente</a> · <a href=\"/refund-policy/\">Politique de remboursement</a> · <a href=\"/privacy/\">Confidentialité</a>",tm:"WordPress et PHP sont des marques de leurs propriétaires respectifs.",title:"DSSarl Upgrade Scanner Pro – analyses de compatibilité PHP programmées et rapports clients",desc:"Module pour l'extension gratuite DSSarl Upgrade Scanner : analyses de compatibilité PHP hebdomadaires ou mensuelles avec alertes par e-mail, et rapport client à vos couleurs en français, anglais et arabe. À partir de 39 $ par an, essai gratuit de 7 jours."},
+ ar:{kicker:"إضافة مدفوعة لـ DSSarl Upgrade Scanner",sub:"فحوصات مجدولة وتقارير للعملاء",lead:"تضيف Pro أمرين إلى الإضافة المجانية DSSarl Upgrade Scanner: فحوصات مجدولة لتوافق PHP مع رسالة بريد إلكتروني عند ظهور مشكلات جديدة، وتقريرًا للعميل يحمل اسم وكالتك وشعارها. ويبقى الفحص على خادمك الخاص.",cta1:"ابدأ تجربة مجانية لمدة 7 أيام",ctaPlans:"عرض الخطط",ctaNote:"لا حاجة إلى بطاقة بنكية للتجربة. تتطلب الإضافة المجانية DSSarl Upgrade Scanner بالإصدار 1.2.0 أو أحدث، من <a href=\"https://wordpress.org/plugins/dssarl-upgrade-scanner/\">WordPress.org</a>.",whatTitle:"ماذا تضيف Pro",w1t:"فحوصات أسبوعية أو شهرية",w1d:"تُفحص إضافاتك وقالبك وفق جدول زمني على أساس إصدار PHP الذي تختاره، أو الإصدار الذي يلي إصدار خادمك. تعمل الفحوصات على خادمك الخاص عبر WP-Cron.",w2t:"رسالة عند ظهور جديد",w2d:"رسالة بريد إلكتروني عند ظهور أخطاء أو تحذيرات جديدة، أو عندما يتعذّر إكمال فحص مجدول. يرسلها موقعك نفسه إلى 5 عناوين كحد أقصى، وتحتوي كل رسالة على رابط خاص بها لإلغاء الاشتراك.",w3t:"تقرير للعميل بهوية وكالتك",w3d:"اسم وكالتك وشعارها وملاحظة للعميل على صفحة جاهزة للطباعة تحفظها بصيغة PDF من المتصفح، مع التغييرات منذ الفحص المجدول السابق وسجل لمدة 12 شهرًا.",w4t:"ملفات CSV بهوية وكالتك",w4d:"ملف CSV بهوية وكالتك يضم كل النتائج، وملف CSV ملخص بسطر واحد لكل إضافة أو قالب، لسجلاتك أو لعميلك.",w5t:"العربية أو الفرنسية أو الإنجليزية",w5d:"اختر لغة التقرير بشكل مستقل عن لغة الموقع. تُقرأ التقارير العربية من اليمين إلى اليسار.",w6t:"لا يُحذف شيء عند انتهاء الترخيص",w6d:"تتوقف الفحوصات المجدولة وتقرير العميل. تستمر الإضافة المجانية في العمل، ويتم الاحتفاظ بإعدادات Pro وسجل الفحوصات. جدّد الترخيص فتعود Pro إلى العمل ببياناتك.",howTitle:"كيف تعمل",s1:"ثبّت الإضافة المجانية DSSarl Upgrade Scanner (الإصدار 1.2.0 أو أحدث) من WordPress.org وفعّلها.",s2:"ابدأ التجربة أو اشترِ ترخيصًا، ثم ارفع ملف ZIP الخاص بـ Pro من الإضافات &gt; أضف إضافة &gt; رفع إضافة وفعّله.",s3:"اذهب إلى أدوات &gt; DSSarl Upgrade Scanner &gt; الفحوصات المجدولة: اختر أسبوعيًا أو شهريًا، وإصدار PHP المستهدف، ومستلمي الرسائل.",s4:"في تبويب تقرير العميل، أضف اسم وكالتك وشعارها، ثم افتح التقرير واطبعه أو احفظه بصيغة PDF.",cronNote:"تعتمد الفحوصات المجدولة على WP-Cron، الذي يعمل عندما يزور أحدٌ الموقع. في المواقع قليلة الزيارات، أعدّ مهمة cron حقيقية؛ يشرح تبويب الفحوصات المجدولة طريقة ذلك.",cmpTitle:"المجانية و Pro",cmpFeature:"الميزة",cmpFree:"مجانية",f1:"فحص يدوي للإضافات والقوالب على أساس PHP من 7.0 إلى 8.6",f2:"النتائج حسب الإضافة والقاعدة والملف، مع تجاهل قواعد وملفات",f3:"تصدير CSV عادي",p1:"فحوصات مجدولة، أسبوعية أو شهرية",p2:"تنبيهات بالبريد الإلكتروني عند ظهور مشكلات جديدة",p3:"تقرير للعميل بهوية وكالتك (طباعة / PDF)",p4:"CSV بهوية وكالتك و CSV ملخص",p5:"التقرير بالعربية أو الفرنسية أو الإنجليزية",freeNote:"الإضافة المجانية متوفرة على <a href=\"https://wordpress.org/plugins/dssarl-upgrade-scanner/\">WordPress.org</a>. تعمل وحدها ولا ترسل أي شيء إلى أي جهة.",priceTitle:"أسعار Pro",plan1:"موقع واحد",plan5:"5 مواقع",plan25:"25 موقعًا",yr:"/ سنة",plan1d:"لموقعك الخاص.",plan5d:"لعدد قليل من المواقع أو العملاء.",plan25d:"للوكالات التي تدير مواقع عملاء كثيرة.",buy:"شراء",k1:"تجربة مجانية لمدة 7 أيام، بدون بطاقة بنكية.",k2:"ترخيص سنوي يتجدد تلقائيًا. يمكنك الإلغاء في أي وقت من حسابك في Freemius، وتستمر Pro في العمل حتى نهاية الفترة المدفوعة. لا توجد خطة مدى الحياة.",k3:"تحديثات ودعم بالبريد الإلكتروني بالعربية أو الفرنسية أو الإنجليزية ما دام الترخيص نشطًا.",k4:"استرداد المبلغ خلال 30 يومًا إذا لم تعمل Pro على موقعك بسبب خلل أو عدم توافق لم نتمكن من إصلاحه.",k5:"الأسعار بالدولار الأمريكي. تبيعها شركة Freemius, Inc.، الموزّع المعتمد لدينا، وهي تتولى الدفع والفواتير وأي ضريبة مبيعات أو ضريبة قيمة مضافة.",agency:"هل تثبّت Pro على موقع أحد عملائك؟ يمكن لجميع مسؤولي ذلك الموقع رؤية اسم صاحب الترخيص وبريده الإلكتروني ومفتاح الترخيص وبيانات الفوترة والفواتير في صفحة الحساب، ويمكنهم إلغاء الاشتراك منها. لتجنّب ذلك، فعّل وضع العلامة البيضاء (white-label) لهذا الترخيص.",legalPro:"<a href=\"/upgrade-scanner/pro/terms/\">شروط ترخيص Pro</a> · <a href=\"/privacy/#upgrade-scanner-pro\">إشعار الخصوصية لـ Pro</a> · <a href=\"/refund-policy/\">سياسة الاسترداد</a> · <a href=\"/terms/\">شروط البيع</a>",readTitle:"يرجى القراءة",disc:"هذه النتائج صادرة عن تحليل ثابت آلي، وهي للاسترشاد فقط. قد تتضمن تنبيهات خاطئة، وقد لا تكشف بعض المشكلات. النتيجة الخالية من الأخطاء لا تضمن أن موقعك سيعمل على إصدار PHP هذا. خذ نسخة احتياطية واختبر على موقع تجريبي قبل تغيير إصدار PHP.",cronDisc:"تعتمد الفحوصات المجدولة على WP-Cron في خادمك، وتعتمد الرسائل على إعدادات البريد في موقعك، لذا قد يتأخر فحص أو رسالة أو لا يصلان. لا تغيّر Pro إصدار PHP أبدًا ولا تعدّل ملفاتك أبدًا.",privacy:"الخصوصية: تبقى الفحوصات والتقارير وعناصر الهوية والمستلمون في قاعدة بيانات موقعك، ويرسل موقعك نفسه رسائل التنبيه. لا يتصل DSSarl Upgrade Scanner Pro بـ Freemius إلا للتحقق من الترخيص وتقديم التحديثات، ولإرسال ملاحظتك عند إلغاء التثبيت إن قدّمتها. لا تغادر بيانات الفحص موقعك أبدًا. <a href=\"/privacy/#upgrade-scanner-pro\">إشعار الخصوصية لـ Pro</a>",credit:"تعتمد على مشروعي PHP_CodeSniffer و PHPCompatibility مفتوحي المصدر. DSSarl Upgrade Scanner إضافة مستقلة من Digital Services SARL، وليست تابعة لهذين المشروعين ولا معتمدة منهما.",contactTitle:"لديك سؤال قبل الشراء؟",by:"DSSarl Upgrade Scanner Pro من تطوير Digital Services SARL، نواكشوط، موريتانيا. الدعم بالبريد الإلكتروني بالعربية أو الفرنسية أو الإنجليزية.",home:"كل إضافاتنا",freeLink:"DSSarl Upgrade Scanner (مجانية)",legal:"<a href=\"/terms/\">شروط البيع</a> · <a href=\"/refund-policy/\">سياسة الاسترداد</a> · <a href=\"/privacy/\">الخصوصية</a>",tm:"WordPress و PHP علامتان تجاريتان لمالكيهما.",title:"DSSarl Upgrade Scanner Pro – فحوصات توافق PHP مجدولة وتقارير للعملاء",desc:"إضافة مكمّلة لـ DSSarl Upgrade Scanner المجانية: فحوصات أسبوعية أو شهرية لتوافق PHP مع تنبيهات بالبريد الإلكتروني، وتقرير للعميل بهوية وكالتك بالعربية والفرنسية والإنجليزية. ابتداءً من 39 دولارًا في السنة، مع تجربة مجانية لمدة 7 أيام."}
+};
+const md=document.querySelector('meta[name=description]');
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.title=document.title;EN.desc=md.content;T.en=EN;
+function setLang(l){const d=T[l]||EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t])e.innerHTML=d[e.dataset.t]});document.title=d.title;md.content=d.desc;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+const nav=(navigator.language||'en').slice(0,2);setLang(saved||(T[nav]?nav:'en'));
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
