@@ -361,13 +361,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var
 </article>
 </main>
 
-<footer>© <span id="y">2026</span> Digital Services SARL · <a href="/" data-t="home">All our plugins</a> · <span data-t="tm">WordPress, WooCommerce and WhatsApp are trademarks of their respective owners.</span></footer>
+<footer>© <span id="y">2026</span> Digital Services SARL · <a href="/" data-t="home">All our plugins</a> · <span data-t="legal"><a href="/terms/">Terms</a> · <a href="/refund-policy/">Refund policy</a> · <a href="/privacy/">Privacy</a></span> · <span data-t="tm">WordPress, WooCommerce and WhatsApp are trademarks of their respective owners.</span></footer>
 </div>
 
 <script>
 const T={
- fr:{kicker:"<a href=\"/orderproof/\">OrderProof</a> · Guide",home:"Toutes nos extensions",tm:"WordPress, WooCommerce et WhatsApp sont des marques de leurs propriétaires respectifs.",title:"Stopper les fausses commandes en paiement à la livraison sur WooCommerce",desc:"Les étapes gratuites dans WooCommerce contre les fausses commandes en paiement à la livraison : CAPTCHA, téléphone obligatoire dans le bloc Validation de commande, paiement à la livraison seulement là où il est encaissé, confirmation avant expédition. Puis ce qu'ajoute l'extension gratuite OrderProof."},
- ar:{kicker:"دليل <a href=\"/orderproof/\">OrderProof</a>",home:"كل إضافاتنا",tm:"WordPress وWooCommerce وWhatsApp علامات تجارية لمالكيها.",title:"كيف توقف الطلبات الوهمية في الدفع عند الاستلام على ووكومرس",desc:"خطوات مجانية في ووكومرس ضد الطلبات الوهمية في الدفع عند الاستلام: كابتشا، هاتف إلزامي في كتلة «إتمام الطلب»، الدفع عند الاستلام فقط حيث يُحصَّل، والتأكيد قبل الشحن. ثم ما تضيفه إضافة OrderProof المجانية."}
+ fr:{kicker:"<a href=\"/orderproof/\">OrderProof</a> · Guide",home:"Toutes nos extensions",legal:"<a href=\"/terms/\">Conditions de vente</a> · <a href=\"/refund-policy/\">Politique de remboursement</a> · <a href=\"/privacy/\">Confidentialité</a>",tm:"WordPress, WooCommerce et WhatsApp sont des marques de leurs propriétaires respectifs.",title:"Stopper les fausses commandes en paiement à la livraison sur WooCommerce",desc:"Les étapes gratuites dans WooCommerce contre les fausses commandes en paiement à la livraison : CAPTCHA, téléphone obligatoire dans le bloc Validation de commande, paiement à la livraison seulement là où il est encaissé, confirmation avant expédition. Puis ce qu'ajoute l'extension gratuite OrderProof."},
+ ar:{kicker:"دليل <a href=\"/orderproof/\">OrderProof</a>",home:"كل إضافاتنا",legal:"<a href=\"/terms/\">شروط البيع</a> · <a href=\"/refund-policy/\">سياسة الاسترداد</a> · <a href=\"/privacy/\">الخصوصية</a>",tm:"WordPress وWooCommerce وWhatsApp علامات تجارية لمالكيها.",title:"كيف توقف الطلبات الوهمية في الدفع عند الاستلام على ووكومرس",desc:"خطوات مجانية في ووكومرس ضد الطلبات الوهمية في الدفع عند الاستلام: كابتشا، هاتف إلزامي في كتلة «إتمام الطلب»، الدفع عند الاستلام فقط حيث يُحصَّل، والتأكيد قبل الشحن. ثم ما تضيفه إضافة OrderProof المجانية."}
 };
 const md=document.querySelector('meta[name=description]');
 const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.title=document.title;EN.desc=md.content;T.en=EN;
