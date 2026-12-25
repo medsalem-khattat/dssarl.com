@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZATCA e-invoicing in WooCommerce: Phase 1 invoices and Phase 2 setup, step by step</title>
+<meta name="description" content="Step-by-step guide: Arabic/English VAT invoices with QR code in WooCommerce (Phase 1), then signing and sending invoices to ZATCA (Phase 2) with Saudi E-Invoice Bridge. Not approved or certified by ZATCA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://dssarl.com/saudi-e-invoice-bridge/guide-zatca-e-invoicing-woocommerce/">
+<meta property="og:title" content="ZATCA e-invoicing in WooCommerce: Phase 1 invoices and Phase 2 setup, step by step">
+<meta property="og:description" content="How to issue Phase 1 invoices with QR code in WooCommerce and prepare Phase 2 (ZATCA integration) with Saudi E-Invoice Bridge.">
+<meta property="og:url" content="https://dssarl.com/saudi-e-invoice-bridge/guide-zatca-e-invoicing-woocommerce/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--card:#fff;--ink:#14201d;--muted:#5b6b67;--line:#e3e8e6;--brand:#0f766e;--brand-ink:#fff;--soft:#e6f4f1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1514;--card:#16201e;--ink:#e8efed;--muted:#9fb0ab;--line:#26332f;--brand:#2dd4bf;--brand-ink:#06201c;--soft:#15302b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+html[dir=rtl] body{font-family:"Noto Kufi Arabic",Inter,system-ui,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-size:14px}
+.langs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.kicker{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-top:28px}
+.kicker a{text-decoration:none}
+html[dir=rtl] .kicker{letter-spacing:0}
+.guide{max-width:800px;padding-bottom:16px}
+.guide[hidden]{display:none}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.2;margin:10px 0 24px}
+h2{font-size:26px;line-height:1.3;margin:40px 0 14px}
+h3{font-size:20px;line-height:1.35;margin:32px 0 10px}
+.guide p,.guide li{overflow-wrap:break-word}
+.guide ul,.guide ol{padding-inline-start:22px}
+.guide li{margin-bottom:6px}
+.guide figure{margin:20px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.guide figure img{display:block;width:100%;height:auto}
+.guide figcaption{padding:10px 16px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+pre{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;overflow-x:auto;font:15px/1.6 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;margin:16px 0}
+.callout{background:var(--soft);border-inline-start:3px solid var(--brand);border-radius:10px;padding:14px 18px}
+.check{list-style:none;padding-inline-start:0}
+.check li{position:relative;padding-inline-start:30px;margin-bottom:8px}
+.check li::before{content:"";position:absolute;inset-inline-start:0;top:.25em;width:16px;height:16px;border:2px solid var(--brand);border-radius:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:560px){header{flex-wrap:wrap}h2{font-size:22px}h3{font-size:18px}.kicker{margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/"><b>DS</b><span>Digital Services SARL</span></a>
+  <nav class="langs" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">EN</button>
+    <button data-lang="fr" aria-pressed="false">FR</button>
+    <button data-lang="ar" aria-pressed="false">ع</button>
+  </nav>
+</header>
+
+<main>
+<div class="kicker" data-t="kicker"><a href="/saudi-e-invoice-bridge/">Saudi E-Invoice Bridge</a> · Guide</div>
+
+<!-- ===================== EN ===================== -->
+<article class="guide" data-lang="en" lang="en">
+<h1>ZATCA e-invoicing in WooCommerce: Phase 1 invoices and Phase 2 setup, step by step</h1>
+
+<p class="callout">Saudi E-Invoice Bridge is built to ZATCA's published Phase 2 specifications. It is <strong>not approved or certified by ZATCA</strong>. This guide explains the plugin; it is not tax advice. Your business stays responsible for its invoices.</p>
+
+<p><strong>Who this is for:</strong> WooCommerce stores in Saudi Arabia registered for VAT that need tax invoices with a QR code (Phase 1) and, when ZATCA tells them, invoices signed and sent to ZATCA (Phase 2).</p>
+<p><strong>Status:</strong> the free plugin is in review on WordPress.org. Pro is being tested in ZATCA's Simulation environment with a pilot store and is not on sale yet. The steps below describe how both work.</p>
+
+<h2>Phase 1 and Phase 2 in two minutes</h2>
+<ul>
+<li><strong>Phase 1 (generation):</strong> you issue tax invoices electronically, with the required details and, on simplified invoices, a QR code. Nothing is sent to ZATCA.</li>
+<li><strong>Phase 2 (integration):</strong> each invoice is also turned into signed XML and sent to ZATCA. Simplified (B2C) invoices are <em>reported</em> within 24 hours; standard (B2B) tax invoices are <em>cleared</em> by ZATCA before you give them to the buyer.</li>
+<li>ZATCA moves businesses to Phase 2 in waves and tells each business when its wave starts. Check your own notice and <a href="https://zatca.gov.sa/en/E-Invoicing/Pages/default.aspx">ZATCA's e-invoicing page</a>.</li>
+</ul>
+
+<h2>Phase 1 with Saudi E-Invoice Bridge (free)</h2>
+
+<h3>Step 1. Install and enter your seller details</h3>
+<p>Once the plugin is on WordPress.org, install it from <strong>Plugins &gt; Add New</strong>. Then go to <strong>WooCommerce &gt; Settings &gt; Saudi e-invoice</strong> and fill in:</p>
+<ul>
+<li>Seller name in Arabic and English (the Arabic name is used in the QR code).</li>
+<li>Seller VAT number: 15 digits, starting and ending with 3. A wrong number is not saved.</li>
+<li>Commercial registration (CR) number, if you use one, and the seller address in Arabic and English.</li>
+</ul>
+<p>Until the VAT number is saved, the plugin shows a reminder in your admin and issues no invoices.</p>
+
+<h3>Step 2. Choose when invoices are issued and how they are numbered</h3>
+<ul>
+<li><strong>Issue the invoice when the order is:</strong> by default <em>Processing</em> or <em>Completed</em>. The invoice is issued once, the first time the order reaches one of these statuses.</li>
+<li><strong>Prefixes</strong> for invoices, credit notes and debit notes (for example INV-, CN-, DN-). Numbers run on without gaps and are never reused.</li>
+<li>An optional <strong>invoice footer</strong>, and the option to add the invoice number and link to customer emails.</li>
+</ul>
+
+<h3>Step 3. Place a test order and scan the QR code</h3>
+<p>Place an order and move it to <em>Processing</em>. On the order screen, the <strong>Saudi tax invoice</strong> box shows the number and a <strong>View / print invoice</strong> button. The customer gets a link in My account, on the order received page and in their emails.</p>
+<figure><img src="screenshot-1.png" width="1000" height="950" loading="lazy" alt="Bilingual simplified tax invoice with QR code, seller and buyer details and VAT totals"><figcaption>A simplified tax invoice in Arabic and English, with the Phase 1 QR code.</figcaption></figure>
+<p>Scan the QR code with a phone: it should show the seller name, VAT number, time, invoice total and VAT total. To keep a PDF, use <strong>Print / Save as PDF</strong> in the browser.</p>
+
+<h3>Step 4. Simplified or standard invoice: the buyer's VAT number</h3>
+<p>Turn on the <strong>Buyer VAT number</strong> field in the settings to show it at checkout (classic checkout and Checkout block). When a buyer gives a valid VAT number, the plugin issues a <strong>Tax Invoice</strong> (standard, B2B) instead of a <strong>Simplified Tax Invoice</strong>. You can also add the number on the order screen before the invoice is issued. Stores that sell only to businesses can make the field required.</p>
+
+<h3>Step 5. Refunds and extra charges</h3>
+<ul>
+<li><strong>Refunds:</strong> every WooCommerce refund (full, partial, by item or by amount) creates a <strong>credit note</strong> linked to the original invoice.</li>
+<li><strong>Extra charges after the invoice</strong> (for example a price correction): use <strong>Issue a debit note</strong> in the order's Saudi tax invoice box.</li>
+<li>An issued invoice never changes. To correct one, refund the order (credit note) and create a new order.</li>
+</ul>
+<figure><img src="screenshot-2.png" width="1280" height="1440" loading="lazy" alt="WooCommerce order screen with the Saudi tax invoice box: invoice number, view button, credit note and debit note"><figcaption>The Saudi tax invoice box on the order screen, with a credit note after a refund.</figcaption></figure>
+
+<h2>Phase 2 with Saudi E-Invoice Bridge Pro</h2>
+<p class="callout">Pro is not on sale yet. It will be released only after the Simulation test with our pilot store passes. These steps show how it works so you can prepare.</p>
+
+<h3>Step 6. Before you start</h3>
+<ul>
+<li>Access to your business's <strong>FATOORA portal</strong> account, with the right to create a one-time password (OTP) for a new solution unit.</li>
+<li>Your <strong>national address</strong> details: street, building number (4 digits), additional number (4 digits), district, city, postal code (5 digits).</li>
+<li>A store on <strong>HTTPS</strong>, WordPress 6.5+, WooCommerce 8.9+, PHP 7.4+. WP-Cron or a real cron job must run, because documents are sent in the background.</li>
+<li>If you sell 0% VAT items: the ZATCA exemption reason code (for example VATEX-SA-32). Ask your tax adviser.</li>
+</ul>
+
+<h3>Step 7. Fill in the Phase 2 details</h3>
+<p>Go to <strong>WooCommerce &gt; E-invoice Phase 2</strong>, tab <strong>Setup</strong>, section <strong>1. Seller and device details</strong>. Choose the <strong>ZATCA environment</strong> and the invoice types you issue (simplified and standard, or only one), then enter your legal name, address, branch name and business category. Click <strong>Save details</strong>.</p>
+<p>Changing the environment or the invoice types later removes the current certificates, and you run the setup again.</p>
+
+<h3>Step 8. Practise in the developer sandbox</h3>
+<p>Choose <strong>Developer sandbox</strong>. It is a ZATCA test system with a fixed OTP, <strong>123345</strong>, and no tax effect. In <strong>2. Connect this store</strong>, enter 123345 and click <strong>Connect</strong>. The plugin creates a private key on your server (it never leaves the site and is stored encrypted) and gets a compliance certificate. Then click <strong>Run sample checks</strong> in <strong>3. Compliance checks</strong>: the plugin signs six sample documents with made-up data and sends them to ZATCA's check.</p>
+<figure><img src="screenshot-6.png" width="1120" height="880" loading="lazy" alt="Pro setup screen: OTP field, six sample checks all PASS, go-live section and certificate renewal"><figcaption>Connect, compliance checks and go live, in the developer sandbox.</figcaption></figure>
+
+<h3>Step 9. Test with your own account in Simulation</h3>
+<p>Choose <strong>Simulation</strong> and save. In the FATOORA portal's Simulation area, create an OTP for a new solution unit, enter it in step 2 and run the sample checks again. When all pass, click <strong>Request production certificate</strong> in step 4: this is the certificate for the Simulation environment. Place a few test orders. Each one is signed and sent in the background; its status shows on the order and in the <strong>Documents</strong> tab. Invoices sent to Simulation have no tax effect.</p>
+
+<h3>Step 10. Go live</h3>
+<p>Choose <strong>Production</strong> and save. In your own FATOORA portal account, create a production OTP, enter it in step 2, run the sample checks and request the production certificate. From then on, every new invoice, credit note and debit note is signed and sent to ZATCA automatically.</p>
+<p class="callout"><strong>Only you create and enter the OTP.</strong> Digital Services SARL never asks for your OTP, your FATOORA login, your key or your invoices. If someone asks for them in our name, do not send them.</p>
+
+<h3>Step 11. Daily use: statuses and what to do</h3>
+<figure><img src="screenshot-7.png" width="1280" height="420" loading="lazy" alt="Documents tab listing invoices and credit notes with ICV, total and status Reported or Cleared"><figcaption>The Documents tab: each document with its counter (ICV) and ZATCA status.</figcaption></figure>
+<ul>
+<li><strong>Reported / Cleared:</strong> accepted by ZATCA. Nothing to do.</li>
+<li><strong>Reported with warnings / Cleared with warnings:</strong> accepted, but ZATCA flagged something. Read the details and fix your settings or product data for the next invoices.</li>
+<li><strong>Waiting to send / Sending / Will retry:</strong> the plugin is sending it or will try again automatically (for example if ZATCA could not be reached).</li>
+<li><strong>Needs buyer address:</strong> a B2B invoice to a Saudi buyer needs the buyer's national address. Fill it in on the order, then click <strong>Send again</strong>.</li>
+<li><strong>Rejected by ZATCA / Not sent (gave up):</strong> read the message, correct the cause, then click <strong>Send again</strong>. If an invoice itself was wrong, issue a credit note and a new invoice. Ask your accountant when in doubt.</li>
+</ul>
+<p>If sending stops (for example the certificate was revoked), the plugin shows a notice with a <strong>Reconnect</strong> button. Waiting documents are sent once you connect again.</p>
+
+<h3>Step 12. Renew the certificate</h3>
+<p>The plugin reminds you before the production certificate expires. Create a new OTP for the same solution unit in the FATOORA portal and enter it under <strong>Renew the certificate</strong>. A new key is created; the invoice counter and hash chain continue. If ZATCA refuses, the current certificate stays in use.</p>
+
+<h3>Step 13. Records, export and uninstall</h3>
+<ul>
+<li>The <strong>Monthly export</strong> tab downloads a month of documents (ZIP of signed XML, or CSV) for your accountant.</li>
+<li>Signed XML, ZATCA replies, the invoice counter, the hash chain and the invoice copies are stored only in your site's database.</li>
+<li>If you delete the plugin, these tax records stay in your database. Only the settings, the private key and the certificates are deleted. Keep your records for the period Saudi tax law requires, and keep your backups.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="check">
+<li>Seller name (AR/EN), VAT number, CR number and address saved</li>
+<li>Issue status and number prefixes chosen</li>
+<li>Test order: invoice opens, QR code scanned with a phone</li>
+<li>Buyer VAT number field on if you sell to businesses</li>
+<li>Refund tested: credit note linked to the invoice</li>
+<li>Pro: sample checks passed in the sandbox and in Simulation</li>
+<li>Pro: production OTP created and entered by you, first live invoice shows Reported or Cleared</li>
+<li>Certificate expiry date noted; your accountant knows the setup</li>
+</ul>
+
+<h2>Want more?</h2>
+<p>Product details and status: <a href="/saudi-e-invoice-bridge/">dssarl.com/saudi-e-invoice-bridge</a>. Questions, or want to be a pilot store: <a href="mailto:contact@dssarl.com">contact@dssarl.com</a>. When you ask for help, send screenshots with buyer details hidden, never your OTP, login or invoices.</p>
+</article>
+
+<!-- ===================== FR ===================== -->
+<article class="guide" data-lang="fr" lang="fr" hidden>
+<h1>Facturation électronique ZATCA sur WooCommerce : factures de phase 1 et mise en place de la phase 2, pas à pas</h1>
+
+<p class="callout">Saudi E-Invoice Bridge est conçue selon les spécifications publiées de la phase 2 de la ZATCA. Elle n'est <strong>ni approuvée ni certifiée par la ZATCA</strong>. Ce guide explique l'extension ; ce n'est pas un conseil fiscal. Votre entreprise reste responsable de ses factures.</p>
+
+<p><strong>Pour qui :</strong> les boutiques WooCommerce en Arabie saoudite assujetties à la TVA qui doivent émettre des factures avec QR code (phase 1) puis, quand la ZATCA le leur indique, signer et envoyer leurs factures à la ZATCA (phase 2).</p>
+<p><strong>Où en est-on :</strong> l'extension gratuite est en examen sur WordPress.org. Pro est en test dans l'environnement de simulation de la ZATCA avec une boutique pilote et n'est pas encore en vente. Les étapes ci-dessous décrivent leur fonctionnement.</p>
+
+<h2>Phase 1 et phase 2 en deux minutes</h2>
+<ul>
+<li><strong>Phase 1 (génération) :</strong> vous émettez les factures sous forme électronique, avec les mentions obligatoires et, sur les factures simplifiées, un QR code. Rien n'est envoyé à la ZATCA.</li>
+<li><strong>Phase 2 (intégration) :</strong> chaque facture devient aussi un XML signé envoyé à la ZATCA. Les factures simplifiées (B2C) sont <em>déclarées</em> sous 24 heures ; les factures fiscales (B2B) sont <em>validées</em> (clearance) par la ZATCA avant d'être remises à l'acheteur.</li>
+<li>La ZATCA fait passer les entreprises à la phase 2 par vagues et prévient chacune de la date de sa vague. Consultez votre propre avis et la <a href="https://zatca.gov.sa/en/E-Invoicing/Pages/default.aspx">page facturation électronique de la ZATCA</a>.</li>
+</ul>
+
+<h2>Phase 1 avec Saudi E-Invoice Bridge (gratuit)</h2>
+
+<h3>Étape 1. Installer et saisir les informations du vendeur</h3>
+<p>Une fois l'extension disponible sur WordPress.org, installez-la depuis <strong>Extensions &gt; Ajouter</strong>. Allez ensuite dans <strong>WooCommerce &gt; Réglages &gt; Saudi e-invoice</strong> et renseignez :</p>
+<ul>
+<li>le nom du vendeur en arabe et en anglais (le nom arabe est utilisé dans le QR code) ;</li>
+<li>le numéro de TVA du vendeur : 15 chiffres, commençant et finissant par 3. Un numéro erroné n'est pas enregistré ;</li>
+<li>le numéro de registre du commerce (CR) si vous en avez un, et l'adresse du vendeur en arabe et en anglais.</li>
+</ul>
+<p>Tant que le numéro de TVA n'est pas enregistré, l'extension affiche un rappel dans l'administration et n'émet aucune facture.</p>
+
+<h3>Étape 2. Choisir quand les factures sont émises et leur numérotation</h3>
+<ul>
+<li><strong>Émettre la facture quand la commande est :</strong> par défaut <em>En cours</em> ou <em>Terminée</em>. La facture est émise une seule fois, la première fois que la commande atteint l'un de ces états.</li>
+<li><strong>Préfixes</strong> des factures, notes de crédit et notes de débit (par exemple INV-, CN-, DN-). Les numéros se suivent sans trou et ne sont jamais réutilisés.</li>
+<li>Un <strong>pied de facture</strong> facultatif, et l'option d'ajouter le numéro et le lien de la facture dans les e-mails clients.</li>
+</ul>
+
+<h3>Étape 3. Passer une commande test et scanner le QR code</h3>
+<p>Passez une commande et mettez-la <em>En cours</em>. Sur l'écran de la commande, l'encadré <strong>Saudi tax invoice</strong> affiche le numéro et un bouton <strong>View / print invoice</strong>. Le client reçoit un lien dans Mon compte, sur la page de confirmation et dans ses e-mails.</p>
+<figure><img src="screenshot-1.png" width="1000" height="950" loading="lazy" alt="Facture fiscale simplifiée bilingue avec QR code, vendeur, acheteur et totaux de TVA"><figcaption>Une facture fiscale simplifiée en arabe et en anglais, avec le QR code de la phase 1.</figcaption></figure>
+<p>Scannez le QR code avec un téléphone : il doit afficher le nom du vendeur, le numéro de TVA, l'heure, le total de la facture et le total de la TVA. Pour garder un PDF, utilisez <strong>Print / Save as PDF</strong> dans le navigateur.</p>
+
+<h3>Étape 4. Facture simplifiée ou fiscale : le numéro de TVA de l'acheteur</h3>
+<p>Activez le champ <strong>numéro de TVA de l'acheteur</strong> dans les réglages pour l'afficher au paiement (paiement classique et bloc Validation de commande). Quand un acheteur donne un numéro de TVA valide, l'extension émet une <strong>facture fiscale</strong> (B2B) au lieu d'une <strong>facture fiscale simplifiée</strong>. Vous pouvez aussi ajouter le numéro sur l'écran de la commande avant l'émission. Les boutiques qui ne vendent qu'aux entreprises peuvent rendre le champ obligatoire.</p>
+
+<h3>Étape 5. Remboursements et frais supplémentaires</h3>
+<ul>
+<li><strong>Remboursements :</strong> chaque remboursement WooCommerce (total, partiel, par article ou par montant) crée une <strong>note de crédit</strong> liée à la facture d'origine.</li>
+<li><strong>Frais ajoutés après la facture</strong> (par exemple une correction de prix) : utilisez <strong>Issue a debit note</strong> dans l'encadré de la commande.</li>
+<li>Une facture émise ne change jamais. Pour la corriger, remboursez la commande (note de crédit) et créez une nouvelle commande.</li>
+</ul>
+<figure><img src="screenshot-2.png" width="1280" height="1440" loading="lazy" alt="Écran de commande WooCommerce avec l'encadré Saudi tax invoice : numéro, bouton, note de crédit et note de débit"><figcaption>L'encadré Saudi tax invoice sur l'écran de la commande, avec une note de crédit après un remboursement.</figcaption></figure>
+
+<h2>Phase 2 avec Saudi E-Invoice Bridge Pro</h2>
+<p class="callout">Pro n'est pas encore en vente. Elle ne sortira qu'après la réussite du test en simulation avec notre boutique pilote. Ces étapes montrent son fonctionnement pour que vous puissiez vous préparer.</p>
+
+<h3>Étape 6. Avant de commencer</h3>
+<ul>
+<li>Un accès au compte de votre entreprise sur le <strong>portail FATOORA</strong>, avec le droit de créer un code à usage unique (OTP) pour une nouvelle unité de solution.</li>
+<li>Votre <strong>adresse nationale</strong> : rue, numéro de bâtiment (4 chiffres), numéro additionnel (4 chiffres), quartier, ville, code postal (5 chiffres).</li>
+<li>Une boutique en <strong>HTTPS</strong>, WordPress 6.5+, WooCommerce 8.9+, PHP 7.4+. WP-Cron ou une vraie tâche cron doit fonctionner, car les documents sont envoyés en arrière-plan.</li>
+<li>Si vous vendez des articles à 0 % de TVA : le code de motif d'exonération ZATCA (par exemple VATEX-SA-32). Demandez à votre conseiller fiscal.</li>
+</ul>
+
+<h3>Étape 7. Remplir les informations de la phase 2</h3>
+<p>Allez dans <strong>WooCommerce &gt; E-invoice Phase 2</strong>, onglet <strong>Setup</strong>, section <strong>1. Seller and device details</strong>. Choisissez l'<strong>environnement ZATCA</strong> et les types de factures émis (simplifiées et fiscales, ou un seul type), puis saisissez la raison sociale, l'adresse, le nom de la succursale et la catégorie d'activité. Cliquez sur <strong>Save details</strong>.</p>
+<p>Changer plus tard d'environnement ou de types de factures supprime les certificats actuels, et vous refaites la mise en place.</p>
+
+<h3>Étape 8. S'entraîner dans le sandbox développeur</h3>
+<p>Choisissez <strong>Developer sandbox</strong> : un système de test de la ZATCA avec un OTP fixe, <strong>123345</strong>, sans effet fiscal. Dans <strong>2. Connect this store</strong>, saisissez 123345 et cliquez sur <strong>Connect</strong>. L'extension crée une clé privée sur votre serveur (elle ne quitte jamais le site et est stockée chiffrée) et obtient un certificat de conformité. Cliquez ensuite sur <strong>Run sample checks</strong> dans <strong>3. Compliance checks</strong> : l'extension signe six documents d'exemple avec des données fictives et les envoie au contrôle de la ZATCA.</p>
+<figure><img src="screenshot-6.png" width="1120" height="880" loading="lazy" alt="Écran de mise en place Pro : champ OTP, six contrôles PASS, mise en production et renouvellement du certificat"><figcaption>Connexion, contrôles de conformité et mise en production, dans le sandbox développeur.</figcaption></figure>
+
+<h3>Étape 9. Tester avec votre propre compte en simulation</h3>
+<p>Choisissez <strong>Simulation</strong> et enregistrez. Dans l'espace Simulation du portail FATOORA, créez un OTP pour une nouvelle unité de solution, saisissez-le à l'étape 2 et relancez les contrôles. Quand tout passe, cliquez sur <strong>Request production certificate</strong> à l'étape 4 : c'est le certificat de l'environnement de simulation. Passez quelques commandes test. Chacune est signée et envoyée en arrière-plan ; son statut s'affiche sur la commande et dans l'onglet <strong>Documents</strong>. Les factures envoyées en simulation n'ont aucun effet fiscal.</p>
+
+<h3>Étape 10. Passer en production</h3>
+<p>Choisissez <strong>Production</strong> et enregistrez. Dans votre propre compte du portail FATOORA, créez un OTP de production, saisissez-le à l'étape 2, lancez les contrôles et demandez le certificat de production. Ensuite, chaque nouvelle facture, note de crédit et note de débit est signée et envoyée automatiquement à la ZATCA.</p>
+<p class="callout"><strong>Vous seul créez et saisissez l'OTP.</strong> Digital Services SARL ne demande jamais votre OTP, vos identifiants FATOORA, votre clé ni vos factures. Si quelqu'un vous les demande en notre nom, ne les envoyez pas.</p>
+
+<h3>Étape 11. Au quotidien : les statuts et que faire</h3>
+<figure><img src="screenshot-7.png" width="1280" height="420" loading="lazy" alt="Onglet Documents : factures et notes de crédit avec ICV, total et statut Reported ou Cleared"><figcaption>L'onglet Documents : chaque document avec son compteur (ICV) et son statut ZATCA.</figcaption></figure>
+<ul>
+<li><strong>Reported / Cleared :</strong> accepté par la ZATCA. Rien à faire.</li>
+<li><strong>Reported with warnings / Cleared with warnings :</strong> accepté, mais la ZATCA signale un point. Lisez le détail et corrigez vos réglages ou vos fiches produits pour les factures suivantes.</li>
+<li><strong>Waiting to send / Sending / Will retry :</strong> l'extension l'envoie ou réessaiera automatiquement (par exemple si la ZATCA était injoignable).</li>
+<li><strong>Needs buyer address :</strong> une facture B2B à un acheteur saoudien exige son adresse nationale. Renseignez-la sur la commande, puis cliquez sur <strong>Send again</strong>.</li>
+<li><strong>Rejected by ZATCA / Not sent (gave up) :</strong> lisez le message, corrigez la cause, puis cliquez sur <strong>Send again</strong>. Si la facture elle-même était fausse, émettez une note de crédit et une nouvelle facture. En cas de doute, demandez à votre comptable.</li>
+</ul>
+<p>Si l'envoi s'arrête (par exemple certificat révoqué), l'extension affiche un avis avec un bouton <strong>Reconnect</strong>. Les documents en attente partent dès que vous êtes reconnecté.</p>
+
+<h3>Étape 12. Renouveler le certificat</h3>
+<p>L'extension vous prévient avant l'expiration du certificat de production. Créez un nouvel OTP pour la même unité de solution dans le portail FATOORA et saisissez-le sous <strong>Renew the certificate</strong>. Une nouvelle clé est créée ; le compteur de factures et la chaîne de hachage continuent. Si la ZATCA refuse, le certificat actuel reste en service.</p>
+
+<h3>Étape 13. Registres, export et désinstallation</h3>
+<ul>
+<li>L'onglet <strong>Monthly export</strong> télécharge un mois de documents (ZIP des XML signés, ou CSV) pour votre comptable.</li>
+<li>Les XML signés, les réponses de la ZATCA, le compteur, la chaîne de hachage et les copies des factures sont stockés uniquement dans la base de données de votre site.</li>
+<li>Si vous supprimez l'extension, ces registres fiscaux restent dans votre base. Seuls les réglages, la clé privée et les certificats sont supprimés. Conservez vos registres pendant la durée exigée par la loi fiscale saoudienne, ainsi que vos sauvegardes.</li>
+</ul>
+
+<h2>Récapitulatif</h2>
+<ul class="check">
+<li>Nom du vendeur (AR/EN), numéro de TVA, CR et adresse enregistrés</li>
+<li>État d'émission et préfixes choisis</li>
+<li>Commande test : la facture s'ouvre, QR code scanné avec un téléphone</li>
+<li>Champ TVA de l'acheteur activé si vous vendez aux entreprises</li>
+<li>Remboursement testé : note de crédit liée à la facture</li>
+<li>Pro : contrôles réussis dans le sandbox et en simulation</li>
+<li>Pro : OTP de production créé et saisi par vous, première facture réelle en Reported ou Cleared</li>
+<li>Date d'expiration du certificat notée ; votre comptable connaît la configuration</li>
+</ul>
+
+<h2>Pour aller plus loin</h2>
+<p>Détails et état du produit : <a href="/saudi-e-invoice-bridge/">dssarl.com/saudi-e-invoice-bridge</a>. Questions, ou devenir boutique pilote : <a href="mailto:contact@dssarl.com">contact@dssarl.com</a>. Pour demander de l'aide, envoyez des captures d'écran avec les données des acheteurs masquées, jamais votre OTP, vos identifiants ou vos factures.</p>
+</article>
+
+<!-- ===================== AR ===================== -->
+<article class="guide" data-lang="ar" lang="ar" dir="rtl" hidden>
+<h1>الفوترة الإلكترونية في ووكومرس: فواتير المرحلة الأولى وإعداد المرحلة الثانية خطوة بخطوة</h1>
+
+<p class="callout">إضافة Saudi E-Invoice Bridge مبنية وفق مواصفات المرحلة الثانية المنشورة من هيئة الزكاة والضريبة والجمارك، لكنها <strong>ليست معتمدة ولا حاصلة على موافقة من الهيئة</strong>. يشرح هذا الدليل الإضافة وليس استشارة ضريبية. تبقى منشأتك مسؤولة عن فواتيرها.</p>
+
+<p><strong>لمن هذا الدليل:</strong> متاجر ووكومرس في السعودية المسجّلة في ضريبة القيمة المضافة التي تحتاج إلى فواتير ضريبية مع رمز QR (المرحلة الأولى)، ثم توقيع الفواتير وإرسالها إلى الهيئة عندما تُبلغها الهيئة بذلك (المرحلة الثانية).</p>
+<p><strong>أين وصلنا:</strong> النسخة المجانية قيد المراجعة على WordPress.org. نسخة Pro قيد الاختبار في بيئة المحاكاة لدى الهيئة مع متجر تجريبي، وليست معروضة للبيع بعد. تشرح الخطوات التالية طريقة عمل النسختين.</p>
+
+<h2>المرحلتان الأولى والثانية في دقيقتين</h2>
+<ul>
+<li><strong>المرحلة الأولى (الإصدار):</strong> تُصدر فواتيرك إلكترونيًا بالبيانات المطلوبة، مع رمز QR على الفواتير المبسطة. لا يُرسل شيء إلى الهيئة.</li>
+<li><strong>المرحلة الثانية (الربط والتكامل):</strong> تتحول كل فاتورة أيضًا إلى ملف XML موقّع يُرسل إلى الهيئة. يُبلَّغ عن الفواتير المبسطة (B2C) خلال 24 ساعة، وتُعتمد الفواتير الضريبية (B2B) من الهيئة (Clearance) قبل تسليمها للمشتري.</li>
+<li>تنقل الهيئة المنشآت إلى المرحلة الثانية على موجات، وتُبلغ كل منشأة بموعد موجتها. راجع الإشعار الخاص بك و<a href="https://zatca.gov.sa/ar/E-Invoicing/Pages/default.aspx">صفحة الفوترة الإلكترونية على موقع الهيئة</a>.</li>
+</ul>
+
+<h2>المرحلة الأولى مع Saudi E-Invoice Bridge (مجانًا)</h2>
+
+<h3>الخطوة 1: التثبيت وإدخال بيانات البائع</h3>
+<p>عندما تتوفر الإضافة على WordPress.org، ثبّتها من <strong>الإضافات &gt; أضف جديدًا</strong>. ثم اذهب إلى <strong dir="ltr">WooCommerce &gt; Settings &gt; Saudi e-invoice</strong> وأدخل:</p>
+<ul>
+<li>اسم البائع بالعربية والإنجليزية (يُستخدم الاسم العربي في رمز QR).</li>
+<li>الرقم الضريبي للبائع: 15 رقمًا يبدأ وينتهي بالرقم 3. لا يُحفظ الرقم إذا كان خاطئًا.</li>
+<li>رقم السجل التجاري إن وُجد، وعنوان البائع بالعربية والإنجليزية.</li>
+</ul>
+<p>إلى أن يُحفظ الرقم الضريبي، تعرض الإضافة تذكيرًا في لوحة التحكم ولا تُصدر أي فاتورة.</p>
+
+<h3>الخطوة 2: اختيار وقت إصدار الفواتير وترقيمها</h3>
+<ul>
+<li><strong>إصدار الفاتورة عندما تصبح حالة الطلب:</strong> افتراضيًا «قيد التنفيذ» أو «مكتمل». تُصدر الفاتورة مرة واحدة، أول مرة يصل فيها الطلب إلى إحدى هاتين الحالتين.</li>
+<li><strong>بادئات</strong> أرقام الفواتير والإشعارات الدائنة والمدينة (مثل INV- وCN- وDN-). الأرقام متسلسلة بلا فجوات ولا يُعاد استخدامها أبدًا.</li>
+<li><strong>تذييل للفاتورة</strong> اختياري، وخيار إضافة رقم الفاتورة ورابطها إلى رسائل العملاء.</li>
+</ul>
+
+<h3>الخطوة 3: إنشاء طلب تجريبي ومسح رمز QR</h3>
+<p>أنشئ طلبًا وغيّر حالته إلى «قيد التنفيذ». في صفحة الطلب، يعرض مربع <strong dir="ltr">Saudi tax invoice</strong> رقم الفاتورة وزر <strong dir="ltr">View / print invoice</strong>. ويحصل العميل على رابط في «حسابي» وفي صفحة استلام الطلب وفي رسائله.</p>
+<figure><img src="screenshot-1.png" width="1000" height="950" loading="lazy" alt="فاتورة ضريبية مبسطة بالعربية والإنجليزية مع رمز QR وبيانات البائع والمشتري وإجماليات الضريبة"><figcaption>فاتورة ضريبية مبسطة بالعربية والإنجليزية مع رمز QR للمرحلة الأولى.</figcaption></figure>
+<p>امسح رمز QR بالهاتف: يجب أن يظهر اسم البائع والرقم الضريبي والوقت وإجمالي الفاتورة وإجمالي الضريبة. لحفظ نسخة PDF، استخدم زر <strong>طباعة / حفظ PDF</strong> في المتصفح.</p>
+
+<h3>الخطوة 4: فاتورة مبسطة أم ضريبية: الرقم الضريبي للمشتري</h3>
+<p>فعّل حقل <strong>الرقم الضريبي للمشتري</strong> في الإعدادات ليظهر عند إتمام الطلب (الصفحة الكلاسيكية وصفحة الدفع بالبلوكات). عندما يُدخل المشتري رقمًا ضريبيًا صحيحًا، تُصدر الإضافة <strong>فاتورة ضريبية</strong> (B2B) بدل <strong>فاتورة ضريبية مبسطة</strong>. يمكنك أيضًا إضافة الرقم في صفحة الطلب قبل إصدار الفاتورة. ويمكن للمتاجر التي تبيع للشركات فقط جعل الحقل إلزاميًا.</p>
+
+<h3>الخطوة 5: المرتجعات والمبالغ الإضافية</h3>
+<ul>
+<li><strong>المرتجعات:</strong> كل استرداد في ووكومرس (كلي أو جزئي، حسب المنتج أو حسب المبلغ) يُنشئ <strong>إشعارًا دائنًا</strong> مرتبطًا بالفاتورة الأصلية.</li>
+<li><strong>مبالغ إضافية بعد الفاتورة</strong> (مثل تصحيح سعر): استخدم <strong dir="ltr">Issue a debit note</strong> في مربع الفاتورة في صفحة الطلب.</li>
+<li>الفاتورة الصادرة لا تتغير أبدًا. لتصحيحها، استرد مبلغ الطلب (إشعار دائن) وأنشئ طلبًا جديدًا.</li>
+</ul>
+<figure><img src="screenshot-2.png" width="1280" height="1440" loading="lazy" alt="صفحة طلب في ووكومرس مع مربع الفاتورة الضريبية: رقم الفاتورة وزر العرض والإشعار الدائن والمدين"><figcaption>مربع الفاتورة الضريبية في صفحة الطلب، مع إشعار دائن بعد استرداد.</figcaption></figure>
+
+<h2>المرحلة الثانية مع Saudi E-Invoice Bridge Pro</h2>
+<p class="callout">نسخة Pro ليست معروضة للبيع بعد. لن تُطرح إلا بعد نجاح اختبار المحاكاة مع متجرنا التجريبي. تشرح هذه الخطوات طريقة عملها لتستعد مسبقًا.</p>
+
+<h3>الخطوة 6: قبل البدء</h3>
+<ul>
+<li>صلاحية الدخول إلى حساب منشأتك في <strong>بوابة فاتورة</strong>، مع صلاحية إنشاء رمز لمرة واحدة (OTP) لوحدة حلّ جديدة.</li>
+<li>بيانات <strong>العنوان الوطني</strong>: الشارع، رقم المبنى (4 أرقام)، الرقم الإضافي (4 أرقام)، الحي، المدينة، الرمز البريدي (5 أرقام).</li>
+<li>متجر يعمل عبر <strong>HTTPS</strong>، ووردبريس 6.5 أو أحدث، ووكومرس 8.9 أو أحدث، وPHP 7.4 أو أحدث. ويجب أن يعمل <span dir="ltr">WP-Cron</span> أو مهمة cron حقيقية، لأن المستندات تُرسل في الخلفية.</li>
+<li>إذا كنت تبيع منتجات بنسبة ضريبة 0%: رمز سبب الإعفاء لدى الهيئة (مثل <span dir="ltr">VATEX-SA-32</span>). اسأل مستشارك الضريبي.</li>
+</ul>
+
+<h3>الخطوة 7: إدخال بيانات المرحلة الثانية</h3>
+<p>اذهب إلى <strong dir="ltr">WooCommerce &gt; E-invoice Phase 2</strong>، تبويب <strong dir="ltr">Setup</strong>، القسم <strong dir="ltr">1. Seller and device details</strong>. اختر <strong>بيئة الهيئة</strong> وأنواع الفواتير التي تُصدرها (المبسطة والضريبية، أو نوعًا واحدًا)، ثم أدخل الاسم القانوني والعنوان واسم الفرع وفئة النشاط. اضغط <strong dir="ltr">Save details</strong>.</p>
+<p>تغيير البيئة أو أنواع الفواتير لاحقًا يحذف الشهادات الحالية، وتعيد الإعداد من جديد.</p>
+
+<h3>الخطوة 8: التدرّب في بيئة المطوّرين (Sandbox)</h3>
+<p>اختر <strong dir="ltr">Developer sandbox</strong>: نظام اختبار لدى الهيئة برمز OTP ثابت هو <strong>123345</strong>، ولا أثر ضريبي له. في <strong dir="ltr">2. Connect this store</strong> أدخل 123345 واضغط <strong dir="ltr">Connect</strong>. تُنشئ الإضافة مفتاحًا خاصًا على خادمك (لا يغادر الموقع أبدًا ويُحفظ مشفّرًا) وتحصل على شهادة الامتثال. ثم اضغط <strong dir="ltr">Run sample checks</strong> في <strong dir="ltr">3. Compliance checks</strong>: توقّع الإضافة ستة مستندات نموذجية ببيانات وهمية وترسلها إلى فحص الهيئة.</p>
+<figure><img src="screenshot-6.png" width="1120" height="880" loading="lazy" alt="شاشة إعداد Pro: حقل OTP وستة فحوص نموذجية ناجحة وقسم التشغيل الفعلي وتجديد الشهادة"><figcaption>الربط وفحوص الامتثال والتشغيل الفعلي في بيئة المطوّرين.</figcaption></figure>
+
+<h3>الخطوة 9: الاختبار بحسابك في بيئة المحاكاة (Simulation)</h3>
+<p>اختر <strong dir="ltr">Simulation</strong> واحفظ. في قسم المحاكاة في بوابة فاتورة، أنشئ رمز OTP لوحدة حلّ جديدة، وأدخله في الخطوة 2 وأعد الفحوص النموذجية. عندما تنجح كلها، اضغط <strong dir="ltr">Request production certificate</strong> في الخطوة 4: هذه هي شهادة بيئة المحاكاة. أنشئ بعض الطلبات التجريبية. يُوقَّع كل طلب ويُرسل في الخلفية، وتظهر حالته في صفحة الطلب وفي تبويب <strong dir="ltr">Documents</strong>. الفواتير المرسلة إلى المحاكاة ليس لها أثر ضريبي.</p>
+
+<h3>الخطوة 10: التشغيل الفعلي</h3>
+<p>اختر <strong dir="ltr">Production</strong> واحفظ. من حسابك أنت في بوابة فاتورة، أنشئ رمز OTP للإنتاج، وأدخله في الخطوة 2، وشغّل الفحوص النموذجية واطلب شهادة الإنتاج. بعد ذلك تُوقَّع كل فاتورة وإشعار دائن ومدين جديد ويُرسل إلى الهيئة تلقائيًا.</p>
+<p class="callout"><strong>أنت وحدك من يُنشئ رمز OTP ويُدخله.</strong> لا تطلب Digital Services SARL أبدًا رمز OTP أو بيانات دخولك إلى بوابة فاتورة أو مفتاحك أو فواتيرك. إذا طلبها أحد باسمنا، فلا ترسلها.</p>
+
+<h3>الخطوة 11: الاستخدام اليومي: الحالات وما تفعله</h3>
+<figure><img src="screenshot-7.png" width="1280" height="420" loading="lazy" alt="تبويب المستندات: فواتير وإشعارات دائنة مع العداد والإجمالي والحالة Reported أو Cleared"><figcaption>تبويب المستندات: كل مستند مع عدّاده (ICV) وحالته لدى الهيئة.</figcaption></figure>
+<ul>
+<li><strong dir="ltr">Reported / Cleared</strong>: قبلته الهيئة. لا شيء عليك.</li>
+<li><strong dir="ltr">Reported with warnings / Cleared with warnings</strong>: قُبل، لكن الهيئة نبّهت إلى أمر ما. اقرأ التفاصيل وصحّح إعداداتك أو بيانات المنتجات للفواتير التالية.</li>
+<li><strong dir="ltr">Waiting to send / Sending / Will retry</strong>: الإضافة ترسله أو ستعيد المحاولة تلقائيًا (مثلًا إذا تعذّر الوصول إلى الهيئة).</li>
+<li><strong dir="ltr">Needs buyer address</strong>: الفاتورة الضريبية لمشترٍ سعودي تحتاج إلى عنوانه الوطني. أدخله في صفحة الطلب ثم اضغط <strong dir="ltr">Send again</strong>.</li>
+<li><strong dir="ltr">Rejected by ZATCA / Not sent (gave up)</strong>: اقرأ الرسالة وصحّح السبب ثم اضغط <strong dir="ltr">Send again</strong>. إذا كانت الفاتورة نفسها خاطئة، أصدر إشعارًا دائنًا وفاتورة جديدة. وعند الشك، اسأل محاسبك.</li>
+</ul>
+<p>إذا توقف الإرسال (مثلًا عند إلغاء الشهادة)، تعرض الإضافة تنبيهًا مع زر <strong dir="ltr">Reconnect</strong>. وتُرسل المستندات المنتظرة بمجرد إعادة الربط.</p>
+
+<h3>الخطوة 12: تجديد الشهادة</h3>
+<p>تذكّرك الإضافة قبل انتهاء شهادة الإنتاج. أنشئ رمز OTP جديدًا لوحدة الحلّ نفسها في بوابة فاتورة وأدخله في قسم <strong dir="ltr">Renew the certificate</strong>. يُنشأ مفتاح جديد، ويستمر عدّاد الفواتير وسلسلة البصمات. وإذا رفضت الهيئة، تبقى الشهادة الحالية قيد الاستخدام.</p>
+
+<h3>الخطوة 13: السجلات والتصدير وإلغاء التثبيت</h3>
+<ul>
+<li>تبويب <strong dir="ltr">Monthly export</strong> ينزّل مستندات شهر كامل (ملف ZIP بملفات XML الموقّعة، أو CSV) لمحاسبك.</li>
+<li>ملفات XML الموقّعة وردود الهيئة وعدّاد الفواتير وسلسلة البصمات ونسخ الفواتير محفوظة في قاعدة بيانات موقعك فقط.</li>
+<li>إذا حذفت الإضافة، تبقى هذه السجلات الضريبية في قاعدة بياناتك. تُحذف الإعدادات والمفتاح الخاص والشهادات فقط. احتفظ بسجلاتك ونسخك الاحتياطية للمدة التي يفرضها النظام الضريبي السعودي.</li>
+</ul>
+
+<h2>قائمة تحقق سريعة</h2>
+<ul class="check">
+<li>حفظ اسم البائع (عربي/إنجليزي) والرقم الضريبي والسجل التجاري والعنوان</li>
+<li>اختيار حالة الإصدار وبادئات الأرقام</li>
+<li>طلب تجريبي: الفاتورة تُفتح، ورمز QR ممسوح بالهاتف</li>
+<li>تفعيل حقل الرقم الضريبي للمشتري إذا كنت تبيع للشركات</li>
+<li>تجربة استرداد: إشعار دائن مرتبط بالفاتورة</li>
+<li>Pro: نجاح الفحوص النموذجية في بيئة المطوّرين وبيئة المحاكاة</li>
+<li>Pro: رمز OTP للإنتاج أنشأته وأدخلته بنفسك، وأول فاتورة فعلية بحالة Reported أو Cleared</li>
+<li>تسجيل تاريخ انتهاء الشهادة، وإطلاع محاسبك على الإعداد</li>
+</ul>
+
+<h2>للمزيد</h2>
+<p>تفاصيل المنتج وحالته: <a href="/saudi-e-invoice-bridge/" dir="ltr">dssarl.com/saudi-e-invoice-bridge</a>. للأسئلة أو للانضمام كمتجر تجريبي: <a href="mailto:contact@dssarl.com" dir="ltr">contact@dssarl.com</a>. عند طلب المساعدة، أرسل لقطات شاشة مع إخفاء بيانات المشترين، ولا ترسل أبدًا رمز OTP أو بيانات الدخول أو الفواتير.</p>
+</article>
+</main>
+
+<footer>© <span id="y">2026</span> Digital Services SARL · <a href="/" data-t="home">All our plugins</a> · <span data-t="legal"><a href="/terms/">Terms</a> · <a href="/refund-policy/">Refund policy</a> · <a href="/privacy/">Privacy</a></span> · <span data-t="tm">ZATCA and FATOORA are names of the Zakat, Tax and Customs Authority. This product is independent and not approved or certified by ZATCA. WordPress and WooCommerce are trademarks of their respective owners.</span></footer>
+</div>
+
+<script>
+const T={
+ "fr":{"kicker":"<a href=\"/saudi-e-invoice-bridge/\">Saudi E-Invoice Bridge</a> · Guide","home":"Toutes nos extensions","legal":"<a href=\"/terms/\">Conditions</a> · <a href=\"/refund-policy/\">Remboursement</a> · <a href=\"/privacy/\">Confidentialité</a>","tm":"ZATCA et FATOORA sont des noms de l’Autorité de la Zakat, des impôts et des douanes. Ce produit est indépendant et n’est ni approuvé ni certifié par la ZATCA. WordPress et WooCommerce sont des marques de leurs propriétaires respectifs.","title":"Facturation électronique ZATCA sur WooCommerce : phase 1 et phase 2, pas à pas","desc":"Guide pas à pas : factures de TVA arabe/anglais avec QR code sur WooCommerce (phase 1), puis signature et envoi des factures à la ZATCA (phase 2) avec Saudi E-Invoice Bridge. Non approuvée ni certifiée par la ZATCA."},
+ "ar":{"kicker":"دليل <a href=\"/saudi-e-invoice-bridge/\">Saudi E-Invoice Bridge</a>","home":"كل إضافاتنا","legal":"<a href=\"/terms/\">الشروط</a> · <a href=\"/refund-policy/\">سياسة الاسترداد</a> · <a href=\"/privacy/\">الخصوصية</a>","tm":"ZATCA وFATOORA («فاتورة») اسمان يعودان لهيئة الزكاة والضريبة والجمارك. هذا المنتج مستقل وليس معتمدًا ولا حاصلًا على موافقة من الهيئة. WordPress وWooCommerce علامتان تجاريتان لمالكيهما.","title":"الفوترة الإلكترونية في ووكومرس: المرحلة الأولى والثانية خطوة بخطوة","desc":"دليل خطوة بخطوة: فواتير ضريبية بالعربية والإنجليزية مع رمز QR في ووكومرس (المرحلة الأولى)، ثم توقيع الفواتير وإرسالها إلى الهيئة (المرحلة الثانية) مع Saudi E-Invoice Bridge. ليست معتمدة من الهيئة."}};
+const md=document.querySelector('meta[name=description]');
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.title=document.title;EN.desc=md.content;T.en=EN;
+function setLang(l){if(!T[l])l='en';const d=T[l];document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t])e.innerHTML=d[e.dataset.t]});document.querySelectorAll('article[data-lang]').forEach(a=>a.hidden=a.dataset.lang!==l);document.title=d.title;md.content=d.desc;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+const nav=(navigator.language||'en').slice(0,2);setLang(saved||(T[nav]?nav:'en'));
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
