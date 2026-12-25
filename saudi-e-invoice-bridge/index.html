@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saudi E-Invoice Bridge – e-invoicing for WooCommerce in Saudi Arabia (coming soon)</title>
+<meta name="description" content="Arabic/English VAT invoices with QR code for WooCommerce stores in Saudi Arabia (free). Pro signs invoices and sends them to ZATCA from your own website. Coming soon. Not approved or certified by ZATCA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'%3EDS%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://dssarl.com/saudi-e-invoice-bridge/">
+<meta property="og:title" content="Saudi E-Invoice Bridge – e-invoicing for WooCommerce in Saudi Arabia">
+<meta property="og:description" content="VAT invoices with QR code for Saudi WooCommerce stores. Pro: signing, reporting and clearance from your own site. Coming soon.">
+<meta property="og:url" content="https://dssarl.com/saudi-e-invoice-bridge/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--card:#fff;--ink:#14201d;--muted:#5b6b67;--line:#e3e8e6;--brand:#0f766e;--brand-ink:#fff;--soft:#e6f4f1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1514;--card:#16201e;--ink:#e8efed;--muted:#9fb0ab;--line:#26332f;--brand:#2dd4bf;--brand-ink:#06201c;--soft:#15302b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+html[dir=rtl] body{font-family:"Noto Kufi Arabic",Inter,system-ui,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-size:14px}
+.langs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:4px 12px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink)}
+.hero{padding:48px 0 32px}
+.kicker{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+html[dir=rtl] .kicker{letter-spacing:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:10px 0 16px;max-width:780px}
+.lead{color:var(--muted);font-size:18px;max-width:680px;margin:0 0 28px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-inline-start:8px}
+.note{color:var(--muted);font-size:14px;margin:12px 0 0}
+section{padding:32px 0}
+h2{font-size:26px;margin:0 0 18px}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.values div{padding:18px;border-inline-start:3px solid var(--brand);background:var(--card);border-radius:10px}
+.values strong{display:block;margin-bottom:4px}
+.values span{color:var(--muted);font-size:15px}
+.steps{margin:0;padding-inline-start:22px;color:var(--muted);max-width:760px}
+.steps li{margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.c,th.c{text-align:center;width:90px}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--brand);font-weight:800}
+.no{color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px}
+.plan h3{margin:0 0 4px;font-size:18px}
+.price{font-size:36px;font-weight:800;margin:6px 0 2px}
+.price small{font-size:16px;font-weight:600;color:var(--muted)}
+.plan p{color:var(--muted);margin:0}
+.facts{margin:0;padding-inline-start:20px;color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:560px){.btn.ghost{margin:10px 0 0}.hero{padding-top:24px}header{flex-wrap:wrap}}
+</style>
+<style>.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.status .card h3{margin:0 0 6px;font-size:18px}.status .card p{color:var(--muted);margin:0}.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--brand);margin-bottom:8px}.faq dt{font-weight:600;margin-top:16px}.faq dd{margin:4px 0 0;color:var(--muted)}.disclaimer{border-inline-start:3px solid var(--brand);background:var(--soft);padding:12px 16px;border-radius:10px;color:var(--ink);font-size:15px;max-width:760px}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/"><b>DS</b><span>Digital Services SARL</span></a>
+  <nav class="langs" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">EN</button>
+    <button data-lang="fr" aria-pressed="false">FR</button>
+    <button data-lang="ar" aria-pressed="false">ع</button>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="kicker" data-t="kicker">WooCommerce plugin for Saudi Arabia · coming soon</div>
+  <h1>Saudi E-Invoice Bridge</h1>
+  <p class="lead" data-t="lead">VAT invoices in Arabic and English, with QR code, straight from your WooCommerce orders. Pro signs each invoice and sends it to ZATCA from your own website, with no outside server in between.</p>
+  <a class="btn" href="mailto:contact@dssarl.com?subject=Saudi%20E-Invoice%20Bridge%20pilot" data-t="cta1">Become a pilot store</a><a class="btn ghost" href="#compare" data-t="cta2">Free and Pro</a>
+  <p class="note" data-t="ctaNote">Built to ZATCA’s published Phase 2 specifications. Not approved or certified by ZATCA.</p>
+</div>
+
+<section id="status">
+  <h2 data-t="stTitle">Where it stands</h2>
+  <div class="status">
+    <div class="card"><span class="badge" data-t="st1b">In review</span><h3 data-t="st1t">Free version</h3><p data-t="st1d">Submitted to WordPress.org and waiting for review. When it is approved, you can install it from your WordPress dashboard.</p></div>
+    <div class="card"><span class="badge" data-t="st2b">Testing</span><h3 data-t="st2t">Pro version</h3><p data-t="st2d">Being tested in ZATCA’s Simulation environment with a pilot store. Pro will be released only after that test passes. Prices will be published then.</p></div>
+  </div>
+  <p class="disclaimer" style="margin-top:16px" data-t="pilot">Pilot: we are looking for one VAT-registered WooCommerce store to test Pro with us in Simulation, free of charge. No real invoices are issued, and you keep your own ZATCA login. <a href="mailto:contact@dssarl.com?subject=Saudi%20E-Invoice%20Bridge%20pilot">Write to us</a>.</p>
+</section>
+
+<section id="what">
+  <h2 data-t="whatTitle">What it does</h2>
+  <div class="values">
+    <div><strong data-t="w1t">Invoices from your orders</strong><span data-t="w1d">Simplified tax invoices and tax invoices, credit notes and debit notes, created from WooCommerce orders, in an Arabic/English layout.</span></div>
+    <div><strong data-t="w2t">QR code (free)</strong><span data-t="w2d">The free version prints the Phase 1 QR code: seller name, VAT number, time, invoice total and VAT total. It connects to no outside service.</span></div>
+    <div><strong data-t="w3t">Signing and sending (Pro)</strong><span data-t="w3d">Pro signs each document on your site with your own ZATCA key and certificate (UBL 2.1 XML), reports simplified invoices and clears standard (B2B) invoices. Failed sends are retried automatically.</span></div>
+    <div><strong data-t="w4t">Your own onboarding</strong><span data-t="w4d">You get a one-time code (OTP) from your own FATOORA portal account and enter it in the plugin. The plugin creates the key and gets the certificate from ZATCA. Renewal works the same way.</span></div>
+    <div><strong data-t="w5t">Data stays on your site</strong><span data-t="w5d">Invoices, orders and buyer details go only from your website to ZATCA. We (Digital Services SARL) never receive them and have no access to your ZATCA account.</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2 data-t="howTitle">How it works</h2>
+  <ol class="steps">
+    <li data-t="s1">Install the free plugin and enter your seller name, address and VAT number in WooCommerce &gt; Settings &gt; Saudi e-invoice.</li>
+    <li data-t="s2">Each order gets a numbered invoice with QR code, which you and your customer can open and print.</li>
+    <li data-t="s3">With Pro: test in ZATCA’s sandbox and Simulation first, then connect production with your own OTP. From then on each invoice is signed and sent to ZATCA, and you see its status on the order.</li>
+  </ol>
+</section>
+
+<section id="compare">
+  <h2 data-t="cmpTitle">Free and Pro</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th data-t="cmpFeature">Feature</th><th class="c" data-t="cmpFree">Free</th><th class="c">Pro</th></tr></thead>
+    <tbody>
+      <tr><td data-t="f1">Simplified tax invoices and tax invoices from WooCommerce orders</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f2">Credit notes and debit notes</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f3">Arabic/English invoice layout</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f4">Phase 1 QR code</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f5">Invoice numbers without gaps; copies kept in your store’s database</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="f6">Connects to no outside service</td><td class="c yes">✓</td><td class="c no"><small data-t="f6p">only ZATCA</small></td></tr>
+      <tr><td data-t="p1">Onboarding with your own FATOORA OTP; key and certificate created on your site; certificate renewal</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p2">Signed XML (UBL 2.1) and Phase 2 QR code</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p3">Reporting of simplified invoices to ZATCA</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p4">Clearance of standard (B2B) invoices</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p5">Automatic retry; ZATCA status on each order</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p6">Records kept: signed XML, ZATCA replies, invoice counter and hash chain</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+      <tr><td data-t="p7">Monthly export</td><td class="c no">–</td><td class="c yes">✓</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" data-t="freeNote">The free version works on its own, shows no advertising and sends no data to anyone, including us. One Pro licence will cover one WordPress site.</p>
+</section>
+
+<section id="faq">
+  <h2 data-t="faqTitle">Questions and answers</h2>
+  <dl class="faq">
+    <dt data-t="q1">Is this plugin approved by ZATCA?</dt><dd data-t="a1">No. Saudi E-Invoice Bridge is built to ZATCA’s published Phase 2 specifications, but it is not approved or certified by ZATCA.</dd>
+    <dt data-t="q2">Who is responsible for my e-invoicing?</dt><dd data-t="a2">You are. As the taxpayer, your business stays responsible for its invoices being correct, complete and on time, and for its tax compliance. The plugin is a tool; check your setup with your accountant or tax adviser.</dd>
+    <dt data-t="q3">Do you see my invoices or customer data?</dt><dd data-t="a3">No. Invoice, order and buyer data stay on your website and, in Pro, go only to ZATCA. We have no access to your ZATCA account, OTP, key or certificate. The free version sends nothing to anyone. In Pro, Freemius, which sells the licence, receives licence and site information (site address, software versions, and the name and email of the administrator who activates the licence), not invoice or buyer data. See our <a href="/privacy/#saudi-e-invoice-bridge">privacy notice</a>.</dd>
+    <dt data-t="q4">Is the free version enough for me?</dt><dd data-t="a4">The free version makes Phase 1 invoices with a QR code and sends nothing to ZATCA. If your business must integrate with ZATCA (Phase 2), you need Pro or another solution. ZATCA tells each business when its integration wave starts; check your own notice.</dd>
+    <dt data-t="q5">What do I need?</dt><dd data-t="a5">WordPress 6.5 or later, WooCommerce 8.9 or later and PHP 7.4 or later. For Pro, also a FATOORA portal account for your VAT number, access to generate a one-time code (OTP), and a store on HTTPS.</dd>
+    <dt data-t="q6">Can I test before going live?</dt><dd data-t="a6">Yes. Pro connects to ZATCA’s sandbox and Simulation environments before production, so you can check your invoices without sending real ones.</dd>
+    <dt data-t="q7">What happens to my records if I delete the plugin?</dt><dd data-t="a7">Your tax records stay in your database: invoice copies, invoice numbers and, in Pro, signed XML, ZATCA replies, the invoice counter and the hash chain. Only the settings and, in Pro, the private key and certificates are deleted. Keep your records for the period Saudi tax law requires.</dd>
+    <dt data-t="q8">Who makes this plugin?</dt><dd data-t="a8">Digital Services SARL, a software company in Nouakchott, Mauritania. Pro will be sold through Freemius.</dd>
+  </dl>
+</section>
+
+<section id="contact">
+  <div class="card contact">
+    <div>
+      <h2 data-t="contactTitle" style="margin-bottom:6px">Questions?</h2>
+      <p style="margin:0;color:var(--muted)" data-t="by">Saudi E-Invoice Bridge is made by Digital Services SARL, Nouakchott, Mauritania. Write to us about the plugin or the pilot.</p>
+    </div>
+    <a class="btn" href="mailto:contact@dssarl.com">contact@dssarl.com</a>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y">2026</span> Digital Services SARL · <a href="/" data-t="home">All our plugins</a> · <span data-t="legal"><a href="/terms/">Terms</a> · <a href="/refund-policy/">Refund policy</a> · <a href="/privacy/">Privacy</a></span> · <span data-t="tm">ZATCA and FATOORA are names of the Zakat, Tax and Customs Authority. This product is independent and not approved or certified by ZATCA. WordPress and WooCommerce are trademarks of their respective owners.</span></footer>
+</div>
+
+<script>
+const T={
+ fr:{"title":"Saudi E-Invoice Bridge – facturation électronique pour WooCommerce en Arabie saoudite (bientôt)","kicker":"Extension WooCommerce pour l’Arabie saoudite · bientôt","lead":"Des factures de TVA en arabe et en anglais, avec QR code, directement depuis vos commandes WooCommerce. Pro signe chaque facture et l’envoie à la ZATCA depuis votre propre site, sans serveur intermédiaire.","cta1":"Devenir boutique pilote","cta2":"Gratuit et Pro","ctaNote":"Conçue selon les spécifications publiées de la phase 2 de la ZATCA. Non approuvée ni certifiée par la ZATCA.","stTitle":"Où en sommes-nous","st1b":"En examen","st1t":"Version gratuite","st1d":"Soumise à WordPress.org, en attente d’examen. Une fois approuvée, vous pourrez l’installer depuis votre tableau de bord WordPress.","st2b":"En test","st2t":"Version Pro","st2d":"En test dans l’environnement de simulation de la ZATCA avec une boutique pilote. Pro ne sortira qu’après la réussite de ce test. Les prix seront publiés à ce moment-là.","pilot":"Pilote : nous cherchons une boutique WooCommerce assujettie à la TVA pour tester Pro avec nous en simulation, gratuitement. Aucune vraie facture n’est émise et vous gardez vos propres accès ZATCA. <a href=\"mailto:contact@dssarl.com?subject=Saudi%20E-Invoice%20Bridge%20pilot\">Écrivez-nous</a>.","whatTitle":"Ce qu’elle fait","w1t":"Des factures depuis vos commandes","w1d":"Factures simplifiées et factures fiscales, notes de crédit et notes de débit, créées à partir des commandes WooCommerce, en mise en page arabe/anglais.","w2t":"QR code (gratuit)","w2d":"La version gratuite imprime le QR code de la phase 1 : nom du vendeur, numéro de TVA, heure, total de la facture et total de la TVA. Elle ne se connecte à aucun service extérieur.","w3t":"Signature et envoi (Pro)","w3d":"Pro signe chaque document sur votre site avec votre propre clé et certificat ZATCA (XML UBL 2.1), déclare les factures simplifiées et fait valider (clearance) les factures B2B. Les envois échoués sont relancés automatiquement.","w4t":"Votre propre raccordement","w4d":"Vous obtenez un code à usage unique (OTP) dans votre compte du portail FATOORA et le saisissez dans l’extension. L’extension crée la clé et obtient le certificat auprès de la ZATCA. Le renouvellement se fait de la même façon.","w5t":"Les données restent sur votre site","w5d":"Factures, commandes et données des acheteurs vont uniquement de votre site à la ZATCA. Nous (Digital Services SARL) ne les recevons jamais et n’avons aucun accès à votre compte ZATCA.","howTitle":"Comment ça marche","s1":"Installez l’extension gratuite et saisissez le nom du vendeur, l’adresse et le numéro de TVA dans WooCommerce &gt; Réglages &gt; Saudi e-invoice.","s2":"Chaque commande reçoit une facture numérotée avec QR code, que vous et votre client pouvez ouvrir et imprimer.","s3":"Avec Pro : testez d’abord dans le sandbox et l’environnement de simulation de la ZATCA, puis raccordez la production avec votre propre OTP. Ensuite, chaque facture est signée et envoyée à la ZATCA, et vous voyez son statut sur la commande.","cmpTitle":"Gratuit et Pro","cmpFeature":"Fonction","cmpFree":"Gratuit","f1":"Factures simplifiées et factures fiscales depuis les commandes WooCommerce","f2":"Notes de crédit et notes de débit","f3":"Mise en page de facture arabe/anglais","f4":"QR code de la phase 1","f5":"Numéros de facture sans trou ; copies conservées dans la base de données de votre boutique","f6":"Aucune connexion à un service extérieur","f6p":"ZATCA seulement","p1":"Raccordement avec votre propre OTP FATOORA ; clé et certificat créés sur votre site ; renouvellement du certificat","p2":"XML signé (UBL 2.1) et QR code de la phase 2","p3":"Déclaration des factures simplifiées à la ZATCA","p4":"Validation (clearance) des factures B2B","p5":"Relance automatique ; statut ZATCA sur chaque commande","p6":"Registres conservés : XML signé, réponses de la ZATCA, compteur de factures et chaîne de hachage","p7":"Export mensuel","freeNote":"La version gratuite fonctionne seule, n’affiche aucune publicité et n’envoie aucune donnée à personne, nous compris. Une licence Pro couvrira un site WordPress.","faqTitle":"Questions et réponses","q1":"Cette extension est-elle approuvée par la ZATCA ?","a1":"Non. Saudi E-Invoice Bridge est conçue selon les spécifications publiées de la phase 2 de la ZATCA, mais elle n’est ni approuvée ni certifiée par la ZATCA.","q2":"Qui est responsable de ma facturation électronique ?","a2":"Vous. En tant que contribuable, votre entreprise reste responsable de l’exactitude, de l’exhaustivité et des délais de ses factures, et de sa conformité fiscale. L’extension est un outil ; vérifiez votre configuration avec votre comptable ou conseiller fiscal.","q3":"Voyez-vous mes factures ou les données de mes clients ?","a3":"Non. Les données des factures, des commandes et des acheteurs restent sur votre site et, avec Pro, vont uniquement à la ZATCA. Nous n’avons aucun accès à votre compte ZATCA, à votre OTP, à votre clé ou à votre certificat. La version gratuite n’envoie rien à personne. Avec Pro, Freemius, qui vend la licence, reçoit des informations de licence et de site (adresse du site, versions des logiciels, nom et e-mail de l’administrateur qui active la licence), pas les données des factures ou des acheteurs. Voir notre <a href=\"/privacy/#saudi-e-invoice-bridge\">notice de confidentialité</a> (en anglais).","q4":"La version gratuite me suffit-elle ?","a4":"La version gratuite crée des factures de phase 1 avec QR code et n’envoie rien à la ZATCA. Si votre entreprise doit se raccorder à la ZATCA (phase 2), il vous faut Pro ou une autre solution. La ZATCA indique à chaque entreprise quand commence sa vague de raccordement ; vérifiez votre propre avis.","q5":"De quoi ai-je besoin ?","a5":"WordPress 6.5 ou plus, WooCommerce 8.9 ou plus et PHP 7.4 ou plus. Pour Pro, aussi un compte sur le portail FATOORA pour votre numéro de TVA, le droit de générer un code à usage unique (OTP) et une boutique en HTTPS.","q6":"Puis-je tester avant la mise en production ?","a6":"Oui. Pro se connecte au sandbox et à l’environnement de simulation de la ZATCA avant la production, pour vérifier vos factures sans en envoyer de vraies.","q7":"Que deviennent mes registres si je supprime l’extension ?","a7":"Vos registres fiscaux restent dans votre base de données : copies et numéros des factures et, avec Pro, XML signés, réponses de la ZATCA, compteur de factures et chaîne de hachage. Seuls les réglages et, avec Pro, la clé privée et les certificats sont supprimés. Conservez vos registres pendant la durée exigée par la loi fiscale saoudienne.","q8":"Qui fait cette extension ?","a8":"Digital Services SARL, une société de logiciels à Nouakchott, Mauritanie. Pro sera vendue via Freemius.","contactTitle":"Des questions ?","by":"Saudi E-Invoice Bridge est faite par Digital Services SARL, Nouakchott, Mauritanie. Écrivez-nous au sujet de l’extension ou du pilote.","home":"Toutes nos extensions","legal":"<a href=\"/terms/\">Conditions</a> · <a href=\"/refund-policy/\">Remboursement</a> · <a href=\"/privacy/\">Confidentialité</a>","tm":"ZATCA et FATOORA sont des noms de l’Autorité de la Zakat, des impôts et des douanes. Ce produit est indépendant et n’est ni approuvé ni certifié par la ZATCA. WordPress et WooCommerce sont des marques de leurs propriétaires respectifs."},
+ ar:{"title":"Saudi E-Invoice Bridge – الفوترة الإلكترونية لمتاجر ووكومرس في السعودية (قريبًا)","kicker":"إضافة ووكومرس للمتاجر في السعودية · قريبًا","lead":"فواتير ضريبية بالعربية والإنجليزية مع رمز QR، مباشرة من طلبات ووكومرس. نسخة Pro توقّع كل فاتورة وترسلها إلى هيئة الزكاة والضريبة والجمارك من موقعك أنت، دون أي خادم وسيط.","cta1":"انضم كمتجر تجريبي","cta2":"المجانية وPro","ctaNote":"مبنية وفق مواصفات المرحلة الثانية المنشورة من هيئة الزكاة والضريبة والجمارك. ليست معتمدة ولا حاصلة على موافقة من الهيئة.","stTitle":"أين وصلنا","st1b":"قيد المراجعة","st1t":"النسخة المجانية","st1d":"أُرسلت إلى WordPress.org وهي بانتظار المراجعة. بعد الموافقة يمكنك تثبيتها من لوحة تحكم ووردبريس.","st2b":"قيد الاختبار","st2t":"نسخة Pro","st2d":"تُختبر في بيئة المحاكاة (Simulation) لدى الهيئة مع متجر تجريبي. لن تُطرح Pro إلا بعد نجاح هذا الاختبار، وستُنشر الأسعار حينها.","pilot":"التجربة: نبحث عن متجر ووكومرس واحد مسجّل في ضريبة القيمة المضافة لتجربة Pro معنا في بيئة المحاكاة مجانًا. لا تُصدر أي فاتورة حقيقية، وتحتفظون ببيانات دخولكم إلى الهيئة. <a href=\"mailto:contact@dssarl.com?subject=Saudi%20E-Invoice%20Bridge%20pilot\">راسلونا</a>.","whatTitle":"ماذا تفعل","w1t":"فواتير من طلباتك","w1d":"فواتير ضريبية مبسطة وفواتير ضريبية، وإشعارات دائنة ومدينة، تُنشأ من طلبات ووكومرس بتنسيق عربي/إنجليزي.","w2t":"رمز QR (مجانًا)","w2d":"تطبع النسخة المجانية رمز QR الخاص بالمرحلة الأولى: اسم البائع، الرقم الضريبي، الوقت، إجمالي الفاتورة وإجمالي الضريبة. لا تتصل بأي خدمة خارجية.","w3t":"التوقيع والإرسال (Pro)","w3d":"توقّع نسخة Pro كل مستند على موقعك بمفتاحك وشهادتك من الهيئة (XML بصيغة UBL 2.1)، وتُبلغ عن الفواتير المبسطة وتعتمد (Clearance) الفواتير الضريبية بين الشركات. تُعاد محاولة الإرسال تلقائيًا عند الفشل.","w4t":"ربط حسابك بنفسك","w4d":"تحصل على رمز لمرة واحدة (OTP) من حسابك في بوابة فاتورة وتدخله في الإضافة. تُنشئ الإضافة المفتاح وتحصل على الشهادة من الهيئة. التجديد بالطريقة نفسها.","w5t":"بياناتك تبقى على موقعك","w5d":"تنتقل الفواتير والطلبات وبيانات المشترين من موقعك إلى الهيئة فقط. نحن (Digital Services SARL) لا نستلمها أبدًا وليس لدينا أي وصول إلى حسابك لدى الهيئة.","howTitle":"كيف تعمل","s1":"ثبّت الإضافة المجانية وأدخل اسم البائع والعنوان والرقم الضريبي في WooCommerce &gt; Settings &gt; Saudi e-invoice.","s2":"يحصل كل طلب على فاتورة مرقّمة مع رمز QR يمكنك أنت وعميلك فتحها وطباعتها.","s3":"مع Pro: جرّب أولًا في بيئة الاختبار (Sandbox) وبيئة المحاكاة (Simulation) لدى الهيئة، ثم اربط بيئة الإنتاج برمز OTP الخاص بك. بعدها تُوقَّع كل فاتورة وتُرسل إلى الهيئة، وترى حالتها في صفحة الطلب.","cmpTitle":"النسخة المجانية وPro","cmpFeature":"الميزة","cmpFree":"مجانية","f1":"فواتير ضريبية مبسطة وفواتير ضريبية من طلبات ووكومرس","f2":"إشعارات دائنة ومدينة","f3":"تنسيق فاتورة عربي/إنجليزي","f4":"رمز QR للمرحلة الأولى","f5":"أرقام فواتير متسلسلة بلا فجوات؛ نسخ محفوظة في قاعدة بيانات متجرك","f6":"لا تتصل بأي خدمة خارجية","f6p":"الهيئة فقط","p1":"الربط برمز OTP من حسابك في بوابة فاتورة؛ إنشاء المفتاح والشهادة على موقعك؛ تجديد الشهادة","p2":"ملف XML موقّع (UBL 2.1) ورمز QR للمرحلة الثانية","p3":"الإبلاغ عن الفواتير المبسطة إلى الهيئة","p4":"اعتماد (Clearance) الفواتير الضريبية بين الشركات","p5":"إعادة المحاولة تلقائيًا؛ حالة الفاتورة لدى الهيئة في كل طلب","p6":"السجلات المحفوظة: XML الموقّع، ردود الهيئة، عدّاد الفواتير وسلسلة البصمات (Hash)","p7":"تصدير شهري","freeNote":"تعمل النسخة المجانية وحدها، ولا تعرض أي إعلانات، ولا ترسل أي بيانات إلى أي جهة، بما في ذلك نحن. سيغطي ترخيص Pro الواحد موقع ووردبريس واحدًا.","faqTitle":"أسئلة وأجوبة","q1":"هل الإضافة معتمدة من هيئة الزكاة والضريبة والجمارك؟","a1":"لا. الإضافة مبنية وفق مواصفات المرحلة الثانية المنشورة من الهيئة، لكنها ليست معتمدة ولا حاصلة على موافقة من الهيئة.","q2":"من المسؤول عن فوترتي الإلكترونية؟","a2":"أنت. بصفتك المكلّف، تبقى منشأتك مسؤولة عن صحة فواتيرها واكتمالها وإصدارها في الوقت المحدد، وعن التزامها الضريبي. الإضافة أداة فقط؛ راجع إعداداتك مع محاسبك أو مستشارك الضريبي.","q3":"هل تطّلعون على فواتيري أو بيانات عملائي؟","a3":"لا. تبقى بيانات الفواتير والطلبات والمشترين على موقعك، ولا تُرسل في نسخة Pro إلا إلى الهيئة. ليس لدينا أي وصول إلى حسابك لدى الهيئة أو رمز OTP أو المفتاح أو الشهادة. النسخة المجانية لا ترسل شيئًا إلى أي جهة. في نسخة Pro، تتلقى Freemius، التي تبيع الترخيص، معلومات الترخيص والموقع (عنوان الموقع، إصدارات البرامج، واسم المدير الذي يفعّل الترخيص وبريده)، وليس بيانات الفواتير أو المشترين. راجع <a href=\"/privacy/#saudi-e-invoice-bridge\">إشعار الخصوصية</a> (بالإنجليزية).","q4":"هل تكفيني النسخة المجانية؟","a4":"تُصدر النسخة المجانية فواتير المرحلة الأولى مع رمز QR ولا ترسل شيئًا إلى الهيئة. إذا كانت منشأتك ملزمة بالربط مع الهيئة (المرحلة الثانية)، فأنت بحاجة إلى Pro أو حل آخر. تُبلغ الهيئة كل منشأة بموعد موجة الربط الخاصة بها؛ راجع الإشعار الخاص بك.","q5":"ماذا أحتاج؟","a5":"ووردبريس 6.5 أو أحدث، ووكومرس 8.9 أو أحدث، وPHP 7.4 أو أحدث. ولنسخة Pro أيضًا: حساب في بوابة فاتورة لرقمك الضريبي، وصلاحية إنشاء رمز لمرة واحدة (OTP)، ومتجر يعمل عبر HTTPS.","q6":"هل يمكنني التجربة قبل التشغيل الفعلي؟","a6":"نعم. تتصل Pro ببيئة الاختبار وبيئة المحاكاة لدى الهيئة قبل بيئة الإنتاج، لتتحقق من فواتيرك دون إرسال فواتير حقيقية.","q7":"ماذا يحدث لسجلاتي إذا حذفت الإضافة؟","a7":"تبقى سجلاتك الضريبية في قاعدة بياناتك: نسخ الفواتير وأرقامها، وفي Pro أيضًا XML الموقّع وردود الهيئة وعدّاد الفواتير وسلسلة البصمات. تُحذف الإعدادات فقط، وفي Pro المفتاح الخاص والشهادات. احتفظ بسجلاتك للمدة التي يفرضها النظام الضريبي السعودي.","q8":"من يطوّر هذه الإضافة؟","a8":"Digital Services SARL، شركة برمجيات في نواكشوط، موريتانيا. ستُباع نسخة Pro عبر Freemius.","contactTitle":"لديك سؤال؟","by":"Saudi E-Invoice Bridge من تطوير Digital Services SARL، نواكشوط، موريتانيا. راسلنا بخصوص الإضافة أو التجربة.","home":"كل إضافاتنا","legal":"<a href=\"/terms/\">الشروط</a> · <a href=\"/refund-policy/\">سياسة الاسترداد</a> · <a href=\"/privacy/\">الخصوصية</a>","tm":"ZATCA وFATOORA («فاتورة») اسمان يعودان لهيئة الزكاة والضريبة والجمارك. هذا المنتج مستقل وليس معتمدًا ولا حاصلًا على موافقة من الهيئة. WordPress وWooCommerce علامتان تجاريتان لمالكيهما."}
+};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);EN.title=document.title;T.en=EN;
+function setLang(l){const d=T[l]||EN;document.querySelectorAll('[data-t]').forEach(e=>{if(d[e.dataset.t])e.innerHTML=d[e.dataset.t]});document.title=d.title;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}
+const nav=(navigator.language||'en').slice(0,2);setLang(saved||(T[nav]?nav:'en'));
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
